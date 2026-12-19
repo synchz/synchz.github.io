@@ -1,6 +1,8 @@
 /* Prikshit Chaudhary - homepage styles (no dependencies, system fonts) */
 
 /* ------------------------------------------------------------------ tokens */
+/* Base tokens are the light theme, applied via :root[data-theme="light"]
+   (the visitor's explicit choice). Dark is the default: see below. */
 :root {
   color-scheme: light;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", sans-serif;
@@ -28,7 +30,11 @@
   --dev-ink: var(--surface-alt);
 }
 
-:root[data-theme="dark"] {
+/* Dark is the default theme: used when data-theme="dark" and, as the no-JS
+   fallback, when the pre-paint script could not set a theme. The OS
+   prefers-color-scheme is intentionally ignored. */
+:root[data-theme="dark"],
+:root:not([data-theme]) {
   color-scheme: dark;
   --bg: #111722;
   --surface: #192231;
@@ -48,31 +54,6 @@
   --grid: rgba(188, 178, 255, 0.1);
   --shadow: 0 6px 20px rgba(0, 0, 0, 0.13);
   --portrait-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-}
-
-/* No-JS fallback: follow the OS when the pre-paint script could not set a theme. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --bg: #111722;
-    --surface: #192231;
-    --surface-alt: #212d3f;
-    --ink: #f0f3f8;
-    --body: #c6d0e0;
-    --muted: #a6b4c9;
-    --line: #34445b;
-    --accent: #bcb2ff;
-    --accent-strong: #d1c9ff;
-    --accent-soft: #302c4e;
-    --teal: #89d7c4;
-    --teal-soft: #213d3a;
-    --warm: #f0b099;
-    --warm-soft: #432f2b;
-    --hero: #1b2336;
-    --grid: rgba(188, 178, 255, 0.1);
-    --shadow: 0 6px 20px rgba(0, 0, 0, 0.13);
-    --portrait-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  }
 }
 
 /* ------------------------------------------------------------------ base */
@@ -215,8 +196,10 @@ h3 { font-size: 19px; font-weight: 710; letter-spacing: -0.022em; }
 .menu-btn[aria-expanded="true"] .icon-close { display: block; }
 
 .theme-toggle .icon-sun { display: none; }
-:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
-:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun,
+:root:not([data-theme]) .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon,
+:root:not([data-theme]) .theme-toggle .icon-moon { display: none; }
 /* The toggle needs JS to do anything. */
 :root:not(.js) .theme-toggle { display: none; }
 

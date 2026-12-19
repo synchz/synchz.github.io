@@ -20,23 +20,14 @@
   }
 
   if (toggle) {
-    setTheme(root.dataset.theme === "dark" ? "dark" : "light", false);
+    setTheme(root.dataset.theme === "light" ? "light" : "dark", false);
     toggle.addEventListener("click", function () {
       setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
     });
   }
 
-  /* Follow OS changes until the visitor picks a theme explicitly. */
-  if (window.matchMedia) {
-    var mq = window.matchMedia("(prefers-color-scheme: dark)");
-    var onSchemeChange = function (e) {
-      var stored = null;
-      try { stored = localStorage.getItem("theme"); } catch (err) { /* storage unavailable */ }
-      if (stored !== "light" && stored !== "dark") setTheme(e.matches ? "dark" : "light", false);
-    };
-    if (mq.addEventListener) mq.addEventListener("change", onSchemeChange);
-    else if (mq.addListener) mq.addListener(onSchemeChange);
-  }
+  /* Dark is the default; the OS colour scheme is intentionally ignored.
+     Light is used only after the visitor explicitly toggles to it. */
 
   /* ---------------------------------------------------------------- mobile menu */
   var menuBtn = document.getElementById("menu-toggle");
