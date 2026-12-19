@@ -10,50 +10,69 @@
 <meta property="og:description" content="AI architecture, RAG and agentic AI. Senior mobile engineer with 11+ years across Android, iOS and cross-platform apps.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/prikshit-headshot.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}document.documentElement.classList.add('js');})();</script>
 </head>
-<body class="page-home">
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14.3A8.9 8.9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85ZM4.85 13.4V6.17h-2.4v7.23ZM3.65 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25Zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23Z"/></symbol>
+  <symbol id="i-medium" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></symbol>
+  <symbol id="i-dev" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2.5" fill="currentColor" stroke="none"/><path fill="none" stroke="var(--dev-ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M4.6 9h1.2a1.6 1.6 0 0 1 1.6 1.6v2.8A1.6 1.6 0 0 1 5.8 15H4.6ZM12 9h-2.8v6H12M9.2 12h2.3M13.8 9l1.8 6 1.8-6"/></symbol>
+  <symbol id="i-hashnode" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M9 2a4.2 4.2 0 0 1 6 0l7 7a4.2 4.2 0 0 1 0 6l-7 7a4.2 4.2 0 0 1-6 0l-7-7a4.2 4.2 0 0 1 0-6Zm3 6.7A3.3 3.3 0 1 0 12 15.3a3.3 3.3 0 0 0 0-6.6Z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></symbol>
+</svg>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="container header-inner">
+  <div class="wrap header-row">
     <a class="brand" href="./" aria-label="Prikshit Chaudhary, home">
-      <span class="brand-mark" aria-hidden="true">PC</span>
-      <span class="brand-text"><span class="brand-title">Prikshit Chaudhary</span><span class="brand-sub">AI architecture, RAG and agentic AI</span></span>
+      <span class="monogram" aria-hidden="true">PC</span>
+      <span class="brand-text"><strong>Prikshit Chaudhary</strong><small>AI architecture, RAG and agentic AI</small></span>
     </a>
-    <div class="header-actions">
-      <nav class="site-nav" aria-label="Sections">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#writing">Writing</a>
-        <a href="#links">Links</a>
-      </nav>
-      <a class="icon-btn" href="https://github.com/synchz" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub profile"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="icon-btn-label">GitHub</span></a>
-      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
-    </div>
+    <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <nav class="site-nav" id="site-nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#projects">Projects</a>
+      <a href="#writing">Writing</a>
+      <a href="#links">Links</a>
+      <a class="nav-github" href="https://github.com/synchz" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+    </nav>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme"><svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
   </div>
 </header>
-<main id="main" tabindex="-1">
+
+<main id="main" class="wrap" tabindex="-1">
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="container">
+  <div class="hero-copy">
     <p class="eyebrow">AI architecture · RAG · Agentic AI</p>
     <h1 id="hero-title">Prikshit Chaudhary</h1>
-    <p class="lede">AI architecture, RAG and agentic AI. Senior mobile engineer with 11+ years across Android, iOS and cross-platform apps. Claude Certified. Learn Agentic AI</p>
+    <p class="intro">AI architecture, RAG and agentic AI. Senior mobile engineer with 11+ years across Android, iOS and cross-platform apps. Claude Certified. <a href="#writing">Learn Agentic AI</a></p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85ZM4.85 13.4V6.17h-2.4v7.23ZM3.65 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25Zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23Z"/></svg>LinkedIn</a>
-      <a class="btn" href="https://github.com/synchz" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+      <a class="btn" href="https://github.com/synchz" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
     </div>
-    <ul class="chips" aria-label="Key links">
-      <li><a class="chip" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a></li>
-      <li><a class="chip" href="https://dev.to/prikshit" target="_blank" rel="noopener">DEV.to</a></li>
-      <li><a class="chip" href="https://prikshit.hashnode.dev" target="_blank" rel="noopener">Hashnode</a></li>
-      <li><a class="chip" href="https://synchz.github.io/leetcode/" target="_blank" rel="noopener">LeetCode DSA site</a></li>
+    <ul class="small-links" aria-label="Key links">
+      <li><a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="https://dev.to/prikshit" target="_blank" rel="noopener">DEV.to<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="https://prikshit.hashnode.dev" target="_blank" rel="noopener">Hashnode<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="https://synchz.github.io/leetcode/" target="_blank" rel="noopener">LeetCode DSA site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
     </ul>
   </div>
+  <div class="portrait-stage">
+    <picture>
+      <source srcset="assets/prikshit-headshot.webp" type="image/webp">
+      <img class="portrait" src="assets/prikshit-headshot.jpg" alt="Portrait of Prikshit Chaudhary" width="640" height="640" fetchpriority="high">
+    </picture>
+  </div>
 </section>
-
-<div class="container">
 
 <section class="section" id="about" aria-labelledby="about-title">
   <div class="section-head"><h2 id="about-title">About</h2></div>
@@ -63,36 +82,116 @@
   </div>
 </section>
 
+<section class="section" id="certifications" aria-labelledby="cert-title">
+  <div class="section-head">
+    <h2 id="cert-title">Certifications</h2>
+    <p class="section-note">Anthropic · Credentials on Credly</p>
+  </div>
+  <div class="grid grid-2">
+    <article class="card cert-card">
+      <div class="cert-art"><img src="assets/claude-certified-developer.png" alt="Claude Certified Developer – Foundations badge" width="672" height="352" loading="lazy" decoding="async"></div>
+      <div class="cert-body">
+        <h3>Claude Certified Developer – Foundations</h3>
+        <p class="cert-issuer">Anthropic (via Credly)</p>
+        <p class="cert-date">Issued Dec 12, 2026</p>
+        <a class="cert-link" href="https://www.credly.com/badges/8d18f2f1-db90-4950-9749-d983d54966eb" target="_blank" rel="noopener" aria-label="Verify credential: Claude Certified Developer – Foundations">Verify credential<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </article>
+    <article class="card cert-card">
+      <div class="cert-art"><img src="assets/claude-certified-associate.png" alt="Claude Certified Associate - Foundations badge" width="672" height="352" loading="lazy" decoding="async"></div>
+      <div class="cert-body">
+        <h3>Claude Certified Associate - Foundations</h3>
+        <p class="cert-issuer">Anthropic (via Credly)</p>
+        <p class="cert-date">Issued Dec 6, 2026</p>
+        <a class="cert-link" href="https://www.credly.com/badges/bfec40f7-fce8-42e6-a945-4ac1f7cb1f0b" target="_blank" rel="noopener" aria-label="Verify credential: Claude Certified Associate - Foundations">Verify credential<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section class="section" id="focus" aria-labelledby="focus-title">
   <div class="section-head"><h2 id="focus-title">Focus areas and skills</h2></div>
   <div class="grid grid-3">
     <article class="card focus-card">
-      <h3><span class="focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></g></svg></span>Mobile engineering</h3>
-      <p>Android, iOS and cross-platform apps.</p>
-      <ul class="chips" aria-label="Mobile skills">
-        <li><span class="chip">Kotlin</span></li>
-        <li><span class="chip">Java</span></li>
-        <li><span class="chip">Swift</span></li>
-        <li><span class="chip">Flutter</span></li>
-        <li><span class="chip">React Native</span></li>
-      </ul>
+      <div class="diagram-panel">
+        <svg class="diagram" viewBox="0 0 330 150" role="img" aria-labelledby="dg-mobile-title">
+          <title id="dg-mobile-title">Illustrative mobile app architecture: UI and presentation, then domain and use cases, then data and repository, backed by an API and local cache</title>
+          <rect x="17" y="12" width="76" height="126" rx="13" class="em"/>
+          <path d="M38 24h34M48 126h15" class="mark"/>
+          <rect x="28" y="37" width="54" height="25" rx="5" class="fill-accent"/>
+          <path d="M38 46h32M38 53h16" class="mark"/>
+          <rect x="28" y="68" width="24" height="24" rx="4" class="fill-teal"/>
+          <rect x="58" y="68" width="24" height="24" rx="4" class="fill-alt"/>
+          <path d="M31 106h46" class="mark"/>
+          <path d="M93 27h38m-6-5 6 5-6 5" class="wire"/>
+          <rect x="134" y="13" width="179" height="27" rx="6" class="em"/><text x="223.5" y="31">UI / presentation</text>
+          <path d="M223.5 40v12m-4-5 4 5 4-5" class="wire"/>
+          <rect x="134" y="53" width="179" height="27" rx="6" class="node"/><text x="223.5" y="71">Domain / use cases</text>
+          <path d="M223.5 80v12m-4-5 4 5 4-5" class="wire"/>
+          <rect x="134" y="93" width="179" height="27" rx="6" class="node"/><text x="223.5" y="111">Data / repository</text>
+          <path d="M223.5 120v9" class="wire"/><text class="sub" x="223.5" y="142">API · local cache</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Mobile engineering</h3>
+        <p>Android, iOS and cross-platform apps.</p>
+        <ul class="tags" aria-label="Mobile skills">
+          <li>Kotlin</li><li>Java</li><li>Swift</li><li>Flutter</li><li>React Native</li>
+        </ul>
+      </div>
     </article>
     <article class="card focus-card">
-      <h3><span class="focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></g></svg></span>AI architecture and RAG</h3>
-      <p>Retrieval-augmented generation, evaluation and the structure around LLM applications.</p>
-      <ul class="chips" aria-label="AI architecture skills">
-        <li><span class="chip">Python</span></li>
-        <li><span class="chip">LangChain</span></li>
-        <li><span class="chip">RAG</span></li>
-      </ul>
+      <div class="diagram-panel panel-teal">
+        <svg class="diagram" viewBox="0 0 330 150" role="img" aria-labelledby="dg-rag-title">
+          <title id="dg-rag-title">Retrieval-augmented generation: documents are indexed; a query retrieves context from the index; the query and context go to the LLM, which produces an answer</title>
+          <rect x="18" y="8" width="88" height="32" rx="6" class="node"/><text x="62" y="28">Documents</text>
+          <path d="M106 24h39m-6-4 6 4-6 4" class="teal-wire"/>
+          <path d="M148 16c0-6 16-9 33-9s33 3 33 9v18c0 6-16 9-33 9s-33-3-33-9Z" class="teal-node"/>
+          <ellipse cx="181" cy="16" rx="33" ry="9" class="teal-node"/><text class="sub" x="181" y="36">Index</text>
+          <path d="M181 43v21m-4-6 4 6 4-6" class="teal-wire"/>
+          <rect x="12" y="66" width="78" height="34" rx="6" class="node"/><text x="51" y="87">Query</text>
+          <path d="M90 83h34m-6-4 6 4-6 4" class="teal-wire"/>
+          <rect x="126" y="66" width="110" height="34" rx="6" class="teal-node"/><text x="181" y="87">Retrieve</text>
+          <path d="M236 83h25m-6-4 6 4-6 4" class="teal-wire"/>
+          <rect x="264" y="66" width="54" height="34" rx="6" class="teal-node"/><text x="291" y="87">LLM</text>
+          <text class="sub" x="262" y="57">Query + context</text>
+          <path d="M291 100v16m-4-6 4 6 4-6" class="teal-wire"/>
+          <rect x="249" y="117" width="69" height="26" rx="6" class="node"/><text x="283.5" y="134">Answer</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>AI architecture and RAG</h3>
+        <p>Retrieval-augmented generation, evaluation and the structure around LLM applications.</p>
+        <ul class="tags" aria-label="AI architecture skills">
+          <li>Python</li><li>LangChain</li><li>RAG</li>
+        </ul>
+      </div>
     </article>
     <article class="card focus-card">
-      <h3><span class="focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M10.8 7.2 6.2 16.8M13.2 7.2l4.6 9.6M7.5 19h9"/></g></svg></span>Agentic AI</h3>
-      <p>Agent workflows, tool integrations and the Learn Agentic AI series.</p>
-      <ul class="chips" aria-label="Agentic AI skills">
-        <li><span class="chip">LangGraph</span></li>
-        <li><span class="chip">MCP</span></li>
-      </ul>
+      <div class="diagram-panel">
+        <svg class="diagram" viewBox="0 0 330 150" role="img" aria-labelledby="dg-agent-title">
+          <title id="dg-agent-title">Illustrative agent loop: goal, plan, tool call, evaluate; on pass return the result, otherwise retry and refine the plan</title>
+          <rect x="13" y="14" width="76" height="32" rx="6" class="node"/><text x="51" y="35">Goal</text>
+          <path d="M89 24h27m-6-4 6 4-6 4" class="wire"/>
+          <rect x="118" y="14" width="85" height="32" rx="6" class="em"/><text x="160.5" y="35">Plan</text>
+          <path d="M203 30h25m-6-4 6 4-6 4" class="wire"/>
+          <rect x="230" y="14" width="88" height="32" rx="6" class="node"/><text x="274" y="35">Tool call</text>
+          <path d="M274 46v29m-4-6 4 6 4-6" class="wire"/>
+          <rect x="230" y="77" width="88" height="32" rx="6" class="teal-node"/><text x="274" y="98">Evaluate</text>
+          <path d="M230 93h-25m6-4-6 4 6 4" class="teal-wire"/>
+          <rect x="118" y="77" width="85" height="32" rx="6" class="teal-node"/><text x="160.5" y="98">Result</text>
+          <text class="sub" x="216.5" y="72">Pass</text>
+          <path d="M300 109v26H100V38h14m-6-4 6 4-6 4" class="warm-wire"/>
+          <text class="sub" x="200" y="148">Retry / refine</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Agentic AI</h3>
+        <p>Agent workflows, tool integrations and the Learn Agentic AI series.</p>
+        <ul class="tags" aria-label="Agentic AI skills">
+          <li>LangGraph</li><li>MCP</li>
+        </ul>
+      </div>
     </article>
   </div>
 </section>
@@ -100,31 +199,54 @@
 <section class="section" id="projects" aria-labelledby="projects-title">
   <div class="section-head">
     <h2 id="projects-title">Featured projects</h2>
-    <p class="section-note"><a href="https://github.com/synchz" target="_blank" rel="noopener">All repositories on GitHub</a></p>
+    <p class="section-note"><a href="https://github.com/synchz?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
   <div class="grid grid-2">
-    <article class="card link-card project-card">
-      <p class="card-kicker">Android · Agents</p>
-      <h3><a href="https://github.com/synchz/android-agent-toolkit" target="_blank" rel="noopener">android-agent-toolkit</a><span class="badge-beta">Early beta</span></h3>
-      <p>Reusable skills and agents for Android development. It starts by choosing the right architecture, and keeps honest records of what was actually verified.</p>
-      <ul class="chips" aria-label="Topics">
-        <li><span class="chip">Android</span></li>
-        <li><span class="chip">Skills</span></li>
-        <li><span class="chip">Agents</span></li>
-      </ul>
-      <p class="card-foot" aria-hidden="true">github.com/synchz/android-agent-toolkit</p>
+    <article class="card project-card">
+      <div class="project-panel">
+        <svg class="diagram project-diagram" viewBox="0 0 465 95" role="img" aria-labelledby="dg-toolkit-title">
+          <title id="dg-toolkit-title">Conceptual flow: select an architecture, apply skills and agents, then validate</title>
+          <rect x="8" y="17" width="132" height="60" rx="9" class="em"/><path d="M22 38h22m-22 6h15m-15 6h20" class="mark"/><text x="92" y="43">Architecture</text><text class="sub" x="92" y="59">Select</text>
+          <path d="M140 47h23m-6-4 6 4-6 4" class="wire"/>
+          <rect x="165" y="17" width="132" height="60" rx="9" class="node"/><path d="M176 37h18v18h-18zM180 42h10m-10 5h6" class="mark"/><text x="249" y="43">Skills + agents</text><text class="sub" x="249" y="59">Apply</text>
+          <path d="M297 47h23m-6-4 6 4-6 4" class="wire"/>
+          <rect x="322" y="17" width="135" height="60" rx="9" class="teal-node"/><circle cx="344" cy="47" r="10" class="teal-wire"/><path d="m339 47 4 4 7-9" class="teal-wire"/><text x="401" y="43">Validation</text><text class="sub" x="401" y="59">Verify</text>
+        </svg>
+        <div class="flow-compact" role="img" aria-label="Conceptual flow: architecture, skills and agents, validation"><span>Architecture</span><i></i><span>Skills + agents</span><i></i><span>Validation</span></div>
+      </div>
+      <div class="card-body">
+        <p class="card-kicker">Android · Agents</p>
+        <div class="project-title"><h3 class="project-name">android-agent-toolkit</h3><span class="status">Early beta</span></div>
+        <p>Reusable skills and agents for Android development. It starts by choosing the right architecture, and keeps honest records of what was actually verified.</p>
+        <ul class="tags" aria-label="Topics">
+          <li>Android</li><li>Skills</li><li>Agents</li>
+        </ul>
+        <a class="card-link" href="https://github.com/synchz/android-agent-toolkit" target="_blank" rel="noopener">github.com/synchz/android-agent-toolkit<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
     </article>
-    <article class="card link-card project-card">
-      <p class="card-kicker">LLM apps · RAG · MCP</p>
-      <h3><a href="https://github.com/synchz/agentic-ai-engineering-lab" target="_blank" rel="noopener">agentic-ai-engineering-lab</a></h3>
-      <p>A hands-on engineering lab for building production-oriented LLM applications, RAG systems, AI agents, MCP integrations, evaluation frameworks and reliable AI infrastructure.</p>
-      <ul class="chips" aria-label="Topics">
-        <li><span class="chip">LLM apps</span></li>
-        <li><span class="chip">RAG</span></li>
-        <li><span class="chip">MCP</span></li>
-        <li><span class="chip">Evaluation</span></li>
-      </ul>
-      <p class="card-foot" aria-hidden="true">github.com/synchz/agentic-ai-engineering-lab</p>
+    <article class="card project-card">
+      <div class="project-panel panel-teal">
+        <svg class="diagram project-diagram" viewBox="0 0 465 95" role="img" aria-labelledby="dg-lab-title">
+          <title id="dg-lab-title">Lab subject areas: LLM apps, RAG, agents and evaluation</title>
+          <rect x="5" y="23" width="101" height="49" rx="8" class="teal-node"/><text x="55.5" y="45">LLM apps</text><text class="sub" x="55.5" y="60">Build</text>
+          <path d="M106 47h13m-5-4 5 4-5 4" class="teal-wire"/>
+          <rect x="121" y="23" width="101" height="49" rx="8" class="node"/><text x="171.5" y="45">RAG</text><text class="sub" x="171.5" y="60">Ground</text>
+          <path d="M222 47h13m-5-4 5 4-5 4" class="teal-wire"/>
+          <rect x="237" y="23" width="101" height="49" rx="8" class="node"/><text x="287.5" y="45">Agents</text><text class="sub" x="287.5" y="60">Plan + act</text>
+          <path d="M338 47h13m-5-4 5 4-5 4" class="teal-wire"/>
+          <rect x="353" y="23" width="107" height="49" rx="8" class="teal-node"/><text x="406.5" y="45">Evaluation</text><text class="sub" x="406.5" y="60">Measure</text>
+        </svg>
+        <div class="flow-compact" role="img" aria-label="Lab subject areas: LLM apps, RAG, agents, evaluation"><span>LLM apps</span><i></i><span>RAG</span><i></i><span>Agents</span><i></i><span>Evaluation</span></div>
+      </div>
+      <div class="card-body">
+        <p class="card-kicker">LLM apps · RAG · MCP</p>
+        <div class="project-title"><h3 class="project-name">agentic-ai-engineering-lab</h3></div>
+        <p>A hands-on engineering lab for building production-oriented LLM applications, RAG systems, AI agents, MCP integrations, evaluation frameworks and reliable AI infrastructure.</p>
+        <ul class="tags" aria-label="Topics">
+          <li>LLM apps</li><li>RAG</li><li>MCP</li><li>Evaluation</li>
+        </ul>
+        <a class="card-link" href="https://github.com/synchz/agentic-ai-engineering-lab" target="_blank" rel="noopener">github.com/synchz/agentic-ai-engineering-lab<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
     </article>
   </div>
 </section>
@@ -135,43 +257,39 @@
     <p class="section-note">Where I write the Learn Agentic AI series</p>
   </div>
   <div class="grid grid-3">
-    <article class="card link-card">
-      <p class="card-kicker">Blog</p>
-      <h3><a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a></h3>
+    <article class="card write-card">
+      <div class="write-head"><span class="platform-icon" aria-hidden="true"><svg class="icon"><use href="#i-medium"/></svg></span><div><p class="card-kicker">Blog</p><h3>Medium</h3></div></div>
       <p>Articles on agentic AI, RAG and AI architecture.</p>
-      <p class="card-foot" aria-hidden="true">medium.com/@ai.prikshit</p>
+      <a class="card-link" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">medium.com/@ai.prikshit<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </article>
-    <article class="card link-card">
-      <p class="card-kicker">Community</p>
-      <h3><a href="https://dev.to/prikshit" target="_blank" rel="noopener">DEV.to</a></h3>
+    <article class="card write-card">
+      <div class="write-head"><span class="platform-icon" aria-hidden="true"><svg class="icon"><use href="#i-dev"/></svg></span><div><p class="card-kicker">Community</p><h3>DEV.to</h3></div></div>
       <p>Posts on agentic AI and engineering for the developer community.</p>
-      <p class="card-foot" aria-hidden="true">dev.to/prikshit</p>
+      <a class="card-link" href="https://dev.to/prikshit" target="_blank" rel="noopener">dev.to/prikshit<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </article>
-    <article class="card link-card">
-      <p class="card-kicker">Blog</p>
-      <h3><a href="https://prikshit.hashnode.dev" target="_blank" rel="noopener">Hashnode</a></h3>
+    <article class="card write-card">
+      <div class="write-head"><span class="platform-icon" aria-hidden="true"><svg class="icon"><use href="#i-hashnode"/></svg></span><div><p class="card-kicker">Blog</p><h3>Hashnode</h3></div></div>
       <p>Notes from building in public with agentic AI.</p>
-      <p class="card-foot" aria-hidden="true">prikshit.hashnode.dev</p>
+      <a class="card-link" href="https://prikshit.hashnode.dev" target="_blank" rel="noopener">prikshit.hashnode.dev<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </article>
   </div>
 </section>
 
 <section class="section" id="links" aria-labelledby="links-title">
   <div class="section-head"><h2 id="links-title">Find me online</h2></div>
-  <ul class="links-list">
-    <li><a class="link-row" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85ZM4.85 13.4V6.17h-2.4v7.23ZM3.65 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25Zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23Z"/></svg><span class="link-row-text"><span class="link-row-name">LinkedIn</span><span class="link-row-url">linkedin.com/in/prikshit-k</span></span></a></li>
-    <li><a class="link-row" href="https://github.com/synchz" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="link-row-text"><span class="link-row-name">GitHub</span><span class="link-row-url">github.com/synchz</span></span></a></li>
-    <li><a class="link-row" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg><span class="link-row-text"><span class="link-row-name">Medium</span><span class="link-row-url">medium.com/@ai.prikshit</span></span></a></li>
-    <li><a class="link-row" href="https://dev.to/prikshit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></g></svg><span class="link-row-text"><span class="link-row-name">DEV.to</span><span class="link-row-url">dev.to/prikshit</span></span></a></li>
-    <li><a class="link-row" href="https://prikshit.hashnode.dev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></g></svg><span class="link-row-text"><span class="link-row-name">Hashnode</span><span class="link-row-url">prikshit.hashnode.dev</span></span></a></li>
-    <li><a class="link-row" href="https://synchz.github.io/leetcode/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><span class="link-row-text"><span class="link-row-name">LeetCode DSA site</span><span class="link-row-url">synchz.github.io/leetcode</span></span></a></li>
+  <ul class="grid grid-3 links-grid">
+    <li><a class="card link-card" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg class="icon"><use href="#i-linkedin"/></svg></span><span class="link-text"><strong>LinkedIn</strong><span class="url">linkedin.com/in/prikshit-k</span></span><svg class="icon link-exit" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    <li><a class="card link-card" href="https://github.com/synchz" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg class="icon"><use href="#i-github"/></svg></span><span class="link-text"><strong>GitHub</strong><span class="url">github.com/synchz</span></span><svg class="icon link-exit" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    <li><a class="card link-card" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg class="icon"><use href="#i-medium"/></svg></span><span class="link-text"><strong>Medium</strong><span class="url">medium.com/@ai.prikshit</span></span><svg class="icon link-exit" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    <li><a class="card link-card" href="https://dev.to/prikshit" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg class="icon"><use href="#i-dev"/></svg></span><span class="link-text"><strong>DEV.to</strong><span class="url">dev.to/prikshit</span></span><svg class="icon link-exit" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    <li><a class="card link-card" href="https://prikshit.hashnode.dev" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg class="icon"><use href="#i-hashnode"/></svg></span><span class="link-text"><strong>Hashnode</strong><span class="url">prikshit.hashnode.dev</span></span><svg class="icon link-exit" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    <li><a class="card link-card" href="https://synchz.github.io/leetcode/" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span><span class="link-text"><strong>LeetCode DSA site</strong><span class="url">synchz.github.io/leetcode</span></span><svg class="icon link-exit" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
   </ul>
 </section>
 
-</div>
 </main>
 <footer class="site-footer">
-  <div class="container footer-inner">
+  <div class="wrap footer-row">
     <p>&copy; <span id="year">2026</span> Prikshit Chaudhary</p>
     <p><a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a> · <a href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/synchz" target="_blank" rel="noopener">GitHub</a></p>
   </div>
