@@ -1355,12 +1355,18 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
     document.body.removeChild(pre);
     return ok;
   }
-  function copyText(text) {
+  /* id of the latest copy request on the page, shared by all code blocks; only that request may write to the clipboard
+     through the fallback (a native write that has already started cannot be cancelled) */
+  var pageCopySeq = 0;
+  /* isCurrent() says whether this request is still the latest one, on the tab it started on */
+  function copyText(text, isCurrent) {
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
       return navigator.clipboard.writeText(text).catch(function () {
+        if (!isCurrent()) throw new Error('copy superseded');
         if (!legacyCopy(text)) throw new Error('copy failed');
       });
     }
+    /* runs at once on click, so the request is still current here */
     return legacyCopy(text) ? Promise.resolve() : Promise.reject(new Error('copy failed'));
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-codetabs]'), function (blk) {
@@ -1442,9 +1448,11 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
       var panel = document.getElementById(tab.getAttribute('aria-controls'));
       var text = Array.prototype.map.call(panel.querySelectorAll('.cl'), function (l) { return l.textContent.replace(/\s+$/, ''); }).join('\n');
       invalidate();
-      var id = copySeq;
+      var id = copySeq, pageId = ++pageCopySeq;
       var p;
-      try { p = copyText(text); } catch (err) { p = Promise.reject(err); }
+      try {
+        p = copyText(text, function () { return pageId === pageCopySeq && id === copySeq && current() === tab; });
+      } catch (err) { p = Promise.reject(err); }
       p.then(function () { announce(id, tab, true); }, function () { announce(id, tab, false); });
     });
     select(current(), false);
