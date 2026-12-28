@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -10,290 +10,1220 @@
 <meta property="og:description" content="AI architecture, RAG and agentic AI. Senior Software Engineer with 11+ years across Android, iOS and cross-platform apps.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/prikshit-headshot.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="styles.css">
-<script>(function(){var t='dark';try{if(localStorage.getItem('theme')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');})();</script>
-</head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Chakra+Petch:wght@400;500;600;700&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+ --bg:#05060d; --bg2:#0a0c18; --panel:#0c0f1e; --panel2:#10142a;
+ --cyan:#00f0ff; --mag:#ff2bd6; --yel:#fcee0a; --lime:#7dff6a; --violet:#9d6bff;
+ --ink:#eef4ff; --body:#b9c3dc; --muted:#7f8aa8; --line:rgba(0,240,255,.22);
+ --disp:"Orbitron","Chakra Petch",sans-serif; --tech:"Chakra Petch",sans-serif; --mono:"JetBrains Mono",monospace;
+ --cut:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+ --cut-s:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+ --hud-h:76px;
+ --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;position:relative;background:var(--bg);color:var(--ink);font-family:var(--tech);-webkit-font-smoothing:antialiased}
+body{background-image:
+  radial-gradient(900px 500px at 85% -5%,rgba(255,43,214,.16),transparent 70%),
+  radial-gradient(800px 500px at 0% 18%,rgba(0,240,255,.12),transparent 70%),
+  linear-gradient(rgba(0,240,255,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(0,240,255,.045) 1px,transparent 1px);
+ background-size:auto,auto,48px 48px,48px 48px;}
+body:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px);z-index:50}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+svg{display:block}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.s15{width:15px;height:15px}.ic.s16{width:16px;height:16px}.ic.s24{width:24px;height:24px}
+.mono{font-family:var(--mono)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- focus ---------- */
+:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
+.btn:focus-visible,.panel:focus-visible,.mitem:focus-visible,.vbtn:focus-visible,.chip:focus-visible,
+.menu-btn:focus-visible,.mnav a:focus-visible,.drow:focus-visible,.logo:focus-visible{outline-offset:-5px}
+.btn.primary:focus-visible{outline-color:var(--bg)}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;padding:10px 16px;background:var(--yel);color:#1a1400;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em}
+.skip:focus{top:12px}
+
+/* ---------- top HUD bar ---------- */
+.hud{height:var(--hud-h);display:flex;align-items:center;gap:28px;padding:0 56px 0 48px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(10,12,24,.96),rgba(5,6,13,.9));position:sticky;top:0;z-index:40;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hud:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan) 20%,var(--mag) 80%,transparent);box-shadow:0 0 12px var(--cyan)}
+.logo{display:flex;align-items:center;gap:12px;padding:4px;margin:-4px;min-width:0}
+.logo .mark{width:44px;height:44px;clip-path:var(--cut-s);background:linear-gradient(135deg,var(--cyan),var(--mag));display:grid;place-items:center;flex:none;transition:filter .25s}
+.logo .mark span{width:40px;height:40px;clip-path:var(--cut-s);background:var(--bg);display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:15px;color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+.logo:hover .mark{filter:brightness(1.25) drop-shadow(0 0 6px var(--cyan))}
+.logo b{font-family:var(--disp);font-size:15px;letter-spacing:.12em;font-weight:700}
+.logo small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em}
+.nav{margin-left:auto;display:flex;gap:4px;font-family:var(--mono);font-size:13px}
+.nav a{display:flex;gap:7px;align-items:center;padding:10px 14px;color:var(--body);letter-spacing:.06em;position:relative;transition:color .2s,text-shadow .2s}
+.nav a i{font-style:normal;color:var(--mag);font-size:11px}
+.nav a:hover{color:var(--ink);text-shadow:0 0 8px rgba(0,240,255,.45)}
+.nav a.on{color:var(--cyan);text-shadow:0 0 10px rgba(0,240,255,.8)}
+.nav a:before,.nav a:after{content:"";position:absolute;width:10px;height:10px;border:2px solid var(--cyan);opacity:0;transition:opacity .2s,transform .25s var(--ease)}
+.nav a:before{left:2px;top:2px;border-right:0;border-bottom:0;transform:translate(4px,4px)}
+.nav a:after{right:2px;bottom:2px;border-left:0;border-top:0;transform:translate(-4px,-4px)}
+.nav a.on:before,.nav a.on:after{opacity:1;transform:none}
+.cmd{display:flex;align-items:center;gap:10px;height:42px;padding:0 16px;flex:none;font-family:var(--mono);font-size:13px;color:var(--yel);border:1px solid rgba(252,238,10,.55);clip-path:var(--cut-s);background:rgba(252,238,10,.06);box-shadow:inset 0 0 14px rgba(252,238,10,.08);user-select:none;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,color .2s}
+.cmd:hover,.cmd.is-open{background:rgba(252,238,10,.14);border-color:var(--yel)}
+.cmd .cur{width:8px;height:16px;background:var(--yel);box-shadow:0 0 8px var(--yel)}
+.cmd kbd{font-family:var(--mono);font-size:11px;line-height:1;padding:4px 6px;border:1px solid rgba(252,238,10,.4);color:#fff6a8;background:rgba(0,0,0,.3);letter-spacing:.04em}
+.cmd:focus-visible{outline-offset:-5px}
+html:not(.js) .cmd{display:none}
+.menu-btn{display:none;margin-left:auto;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid rgba(252,238,10,.55);clip-path:var(--cut-s);color:var(--yel);background:rgba(252,238,10,.05);font-family:var(--mono);font-size:12px;letter-spacing:.1em;transition:background .2s}
+.menu-btn:hover{background:rgba(252,238,10,.12)}
+.menu-btn .bars{display:flex;flex-direction:column;gap:3px;width:16px}
+.menu-btn .bars i{display:block;width:16px;height:2px;background:var(--yel);box-shadow:0 0 6px var(--yel);transition:transform .25s var(--ease),opacity .2s,width .2s}
+.menu-btn .bars i:nth-child(2){width:11px}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* mobile menu (dropdown under the HUD) */
+.mnav{position:absolute;left:0;right:0;top:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px 16px;background:rgba(8,10,20,.99);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.55);font-family:var(--mono);font-size:12.5px;animation:drop .22s var(--ease)}
+.mnav[hidden]{display:none}
+.mnav a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid rgba(0,240,255,.25);color:var(--body);clip-path:var(--cut-s);letter-spacing:.06em;transition:background .2s,color .2s,border-color .2s}
+.mnav a i{font-style:normal;color:var(--mag);margin-right:8px;font-size:10.5px}
+.mnav a:hover{background:rgba(0,240,255,.06);color:var(--ink)}
+.mnav a.on{color:var(--cyan);border-color:var(--cyan);background:rgba(0,240,255,.08);text-shadow:0 0 8px rgba(0,240,255,.7)}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* right section index */
+.idx{position:fixed;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:10px;color:var(--muted);z-index:30}
+.idx a{display:flex;align-items:center;gap:6px;justify-content:flex-end;padding:4px;position:relative;transition:color .2s}
+.idx a:after{content:"";width:14px;height:2px;background:rgba(0,240,255,.35);transition:width .25s var(--ease),background .2s,box-shadow .2s}
+.idx a:hover{color:var(--ink)}
+.idx a:hover:after{width:20px;background:rgba(0,240,255,.7)}
+.idx a.on{color:var(--cyan)}
+.idx a.on:after{width:24px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.idx .nm{position:absolute;right:100%;top:50%;margin-right:4px;padding:3px 7px;white-space:nowrap;background:rgba(5,6,13,.92);border:1px solid var(--line);color:var(--ink);letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:translate(6px,-50%);pointer-events:none;transition:opacity .2s,transform .25s var(--ease)}
+.idx a:hover .nm,.idx a:focus-visible .nm{opacity:1;transform:translate(0,-50%)}
+
+.wrap{padding:0 64px 0 48px}
+main{display:block}
+.sec,#home{scroll-margin-top:calc(var(--hud-h) + 20px)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:470px minmax(0,1fr);gap:56px;padding-top:48px;align-items:center}
+.portrait{position:relative;padding:18px}
+.frame{position:relative;clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,36px 100%,0 calc(100% - 36px));padding:3px;background:linear-gradient(160deg,var(--cyan),var(--violet) 50%,var(--mag));box-shadow:0 0 40px rgba(0,240,255,.25)}
+.frame .inner{clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px));position:relative;overflow:hidden;background:#111}
+.frame img{display:block;width:100%;height:500px;object-fit:cover;object-position:50% 20%;filter:saturate(1.05) contrast(1.08);transition:transform .6s var(--ease)}
+.portrait:hover .frame img{transform:scale(1.03)}
+.frame .inner:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,240,255,.10),transparent 40%,rgba(255,43,214,.22)),repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 4px);mix-blend-mode:screen;pointer-events:none}
+.brk{position:absolute;width:34px;height:34px;border:2px solid var(--yel);filter:drop-shadow(0 0 6px var(--yel));transition:transform .35s var(--ease)}
+.brk.tl{left:0;top:0;border-right:0;border-bottom:0}
+.brk.br{right:0;bottom:0;border-left:0;border-top:0}
+.portrait:hover .brk.tl{transform:translate(-4px,-4px)}
+.portrait:hover .brk.br{transform:translate(4px,4px)}
+.hudtag{position:absolute;font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:6px 10px;background:rgba(5,6,13,.88);border:1px solid var(--line)}
+.hudtag.a{left:0;bottom:64px;color:var(--cyan);border-left:3px solid var(--cyan)}
+.hudtag.b{right:0;top:44px;color:var(--mag);border-right:3px solid var(--mag)}
+.ticks{position:absolute;right:-6px;top:120px;display:flex;flex-direction:column;gap:6px}
+.ticks i{display:block;width:10px;height:2px;background:rgba(0,240,255,.5)}
+.ticks i:nth-child(3n){width:18px;background:var(--cyan)}
+
+.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kicker:before{content:"//";color:var(--mag)}
+.name{font-family:var(--mono);font-size:20px;color:var(--body);margin:18px 0 6px;letter-spacing:.04em}
+.name b{color:var(--ink);font-weight:600}
+.name .cur{display:inline-block;width:10px;height:20px;background:var(--mag);vertical-align:-3px;margin-left:4px;box-shadow:0 0 10px var(--mag)}
+h1{font-family:var(--disp);font-weight:800;font-size:78px;line-height:.98;margin:0 0 22px;letter-spacing:.005em;text-transform:uppercase}
+h1 .l1{display:block;color:var(--ink);text-shadow:0 0 18px rgba(0,240,255,.35)}
+h1 .l2{display:block;color:transparent;-webkit-text-stroke:2px var(--mag);text-shadow:0 0 26px rgba(255,43,214,.55);position:relative}
+h1 .l2:after{content:"ENGINEER";position:absolute;left:3px;top:0;color:var(--mag);opacity:.18;-webkit-text-stroke:0;clip-path:inset(40% 0 45% 0)}
+.lead{font-size:19px;line-height:1.55;color:var(--body);max-width:640px;margin:0 0 22px}
+
+.term{border:1px solid var(--line);background:rgba(10,12,24,.85);clip-path:var(--cut-s);max-width:640px;margin-bottom:28px;font-family:var(--mono);font-size:13.5px;position:relative}
+.term .tbar{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}
+.term .tbar i{width:9px;height:9px;border-radius:50%;background:var(--mag);box-shadow:0 0 6px var(--mag)}
+.term .tbar i:nth-child(2){background:var(--yel);box-shadow:0 0 6px var(--yel)}
+.term .tbar i:nth-child(3){background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
+.term .tbar span{margin-left:6px}
+.term .code{padding:12px 16px 14px;line-height:1.75;overflow-wrap:anywhere}
+.term .p{color:var(--lime)}
+.term .c{color:var(--yel)}
+.term .o{color:var(--body)}
+.term .k{color:var(--cyan)}
+.term .cur{display:inline-block;width:8px;height:15px;background:var(--cyan);vertical-align:-2px;box-shadow:0 0 8px var(--cyan)}
+.blink{animation:blink 1.1s steps(1) 4} /* 4 blinks (4.4s), then the cursor stays visible */
+@keyframes blink{50%{opacity:0}}
+/* typing terminal: untyped text stays in the layout (hidden), so the box never changes size */
+.treplay{margin:-4px -6px -4px auto;display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 10px;border:1px solid rgba(0,240,255,.35);background:rgba(0,240,255,.05);color:var(--cyan);font-family:var(--mono);font-size:11px;letter-spacing:.08em;transition:background .2s,border-color .2s,color .2s}
+.treplay:hover{background:rgba(0,240,255,.14);border-color:var(--cyan);color:#fff}
+.treplay[hidden]{display:none}
+.term .tch:empty:after{content:attr(data-c);visibility:hidden}
+.term.typing .tch.at:before{content:"";position:absolute;width:8px;height:15px;margin-top:3px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.term.typing .code > div:last-child .cur{visibility:hidden}
+.term.typing .code{cursor:pointer}
+
+.actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;font-family:var(--disp);font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));position:relative;transition:filter .2s,background .2s,color .2s,transform .25s var(--ease)}
+.btn .ic{transition:transform .25s var(--ease)}
+.btn:hover .ic{transform:translateX(3px)}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--cyan);color:#02121a;box-shadow:6px 6px 0 rgba(255,43,214,.85),0 0 28px rgba(0,240,255,.45)}
+.btn.primary:hover{filter:brightness(1.12) saturate(1.1)}
+.btn.ghost{color:var(--mag);background:rgba(255,43,214,.06)}
+.btn.ghost:hover{background:rgba(255,43,214,.16);color:#ff7fe6}
+.btn.ghost:before{content:"";position:absolute;inset:0;padding:1.5px;background:var(--mag);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px),0 0,1.5px 1.5px,1.5px calc(100% - 15px),15px calc(100% - 1.5px),calc(100% - 1.5px) calc(100% - 1.5px),calc(100% - 1.5px) 15px,calc(100% - 15px) 1.5px,1.5px 1.5px);filter:drop-shadow(0 0 6px var(--mag));pointer-events:none}
+.btn.sq{width:54px;padding:0;color:var(--body);background:rgba(255,255,255,.04)}
+.btn.sq:hover{color:var(--cyan);background:rgba(0,240,255,.1)}
+.btn.sq:hover .ic{transform:none}
+.btn.sq:before{content:"";position:absolute;inset:0;border:1px solid rgba(185,195,220,.35);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));pointer-events:none}
+
+/* ---------- telemetry strip ---------- */
+.tele-wrap{position:relative;margin-top:56px}
+.tele-wrap .hd{position:absolute;top:-8px;left:26px;z-index:2;background:var(--bg);padding:0 10px;font-family:var(--mono);font-size:11px;line-height:16px;letter-spacing:.16em;color:var(--yel)}
+.tele{border:1px solid var(--line);background:linear-gradient(90deg,rgba(0,240,255,.06),rgba(255,43,214,.05));clip-path:var(--cut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.75fr);position:relative}
+.t{padding:30px 26px 22px;border-right:1px dashed rgba(0,240,255,.2);display:flex;flex-direction:column;gap:6px;justify-content:center}
+.t b{font-family:var(--disp);font-size:44px;font-weight:800;line-height:1;color:var(--ink);text-shadow:0 0 16px rgba(0,240,255,.55)}
+.t:nth-child(2) b{text-shadow:0 0 16px rgba(255,43,214,.6)}
+.t span{font-family:var(--mono);font-size:12.5px;color:var(--muted);line-height:1.4}
+.t .lbl{color:var(--cyan);font-size:11px;letter-spacing:.14em}
+.tcode{padding:22px 24px;display:flex;align-items:center;min-width:0}
+
+/* ---------- code blocks (concept-04 editor style, used sparingly) ---------- */
+.ed{--e-bg:#1e1e1e;--e-tab:#252526;--e-line:#3c3c3c;width:100%;min-width:0;background:var(--e-bg);border:1px solid var(--e-line);clip-path:var(--cut-s);font-family:var(--mono);font-size:13px;color:#d4d4d4}
+.ed-tabs{display:flex;align-items:stretch;justify-content:space-between;gap:10px;background:var(--e-tab);border-bottom:1px solid var(--e-line);font-size:12px;color:#969696;min-width:0}
+.ed-tab{display:flex;align-items:center;gap:8px;padding:7px 14px;background:var(--e-bg);color:#fff;border-top:1px solid var(--cyan);border-right:1px solid var(--e-line);white-space:nowrap}
+.ed-tab .x{font-style:normal;font-size:10.5px;font-weight:700}
+.x.ts{color:#3178c6}.x.sh{color:#89e051}
+.ed-path{display:flex;align-items:center;padding:0 14px;font-size:11.5px;color:#858585;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.ed-path a{color:#9cdcfe;transition:color .2s}
+.ed-path a:hover{color:var(--cyan)}
+.ed-code{counter-reset:ln;padding:12px 14px 14px 0;line-height:1.75}
+.cl{position:relative;padding-left:3.4em;white-space:pre-wrap;overflow-wrap:anywhere}
+.cl:before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:2.4em;text-align:right;color:#5a5a5a;user-select:none}
+.kw{color:#569cd6}.str{color:#ce9178}.fn{color:#dcdcaa}.ty{color:#4ec9b0}.com{color:#6a9955}.vr{color:#9cdcfe}.pk{color:#c586c0}
+a.str{text-decoration:underline;text-decoration-color:rgba(206,145,120,.45);text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
+a.str:hover{color:#f0b59c;text-decoration-color:currentColor}
+
+/* ---------- sections ---------- */
+.sec{margin-top:84px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:26px;gap:16px}
+.sh{display:flex;align-items:center;gap:18px;min-width:0}
+.sh .num{font-family:var(--mono);font-weight:800;font-size:40px;color:transparent;-webkit-text-stroke:1.5px var(--mag);line-height:1}
+.sh h2{font-family:var(--disp);font-size:32px;margin:0;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.sh .sub{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.1em;margin-top:4px}
+.sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:0 8px 10px}
+.sec-link{font-family:var(--mono);font-size:13px;color:var(--cyan);display:inline-flex;gap:8px;align-items:center;margin-bottom:6px;padding:4px 2px;transition:color .2s}
+.sec-link .ic{transition:transform .25s var(--ease)}
+.sec-link:hover{color:var(--ink)}
+.sec-link:hover .ic{transform:translateX(4px)}
+
+.panel{position:relative;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);clip-path:var(--cut);transition:border-color .25s,background .25s,translate .3s var(--ease)}
+.panel:before,.panel:after{content:"";position:absolute;width:16px;height:16px;pointer-events:none;transition:width .3s var(--ease),height .3s var(--ease)}
+.panel:before{left:0;top:0;border-left:2px solid var(--cyan);border-top:2px solid var(--cyan)}
+.panel:after{right:0;bottom:0;border-right:2px solid var(--mag);border-bottom:2px solid var(--mag)}
+.panel:hover{border-color:rgba(0,240,255,.45)}
+.panel:hover:before,.panel:hover:after{width:28px;height:28px}
+a.panel:hover{translate:0 -4px;background:linear-gradient(160deg,#141a36,var(--panel))}
+
+/* about: dossier + transmission log */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.dossier{padding:30px 32px}
+.ptag{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--yel)}
+.dossier p{font-size:17.5px;line-height:1.65;color:var(--body);margin:14px 0 0}
+.dossier p b{color:var(--ink)}
+.log{padding:0;overflow:hidden}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted);background:rgba(0,0,0,.25)}
+.pbar b{color:var(--cyan);font-weight:500}
+.log ol{list-style:none;margin:0;padding:18px 22px 22px;font-family:var(--mono);font-size:14px;line-height:1.5}
+.log li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(0,240,255,.12);color:var(--body)}
+.log li:last-child{border-bottom:0}
+.log li i{font-style:normal;color:var(--mag)}
+.log li b{color:var(--cyan);font-weight:500}
+.log .chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 22px 22px}
+.chip{display:inline-flex;align-items:center;min-height:36px;font-family:var(--mono);font-size:12.5px;padding:7px 12px;border:1px solid rgba(255,43,214,.45);color:var(--ink);clip-path:var(--cut-s);background:rgba(255,43,214,.07);transition:background .2s,border-color .2s,color .2s}
+.chip:hover{background:rgba(255,43,214,.18);border-color:var(--mag);color:#fff}
+
+/* certs */
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cert{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;padding:24px 28px;align-items:center}
+.cert .badge{position:relative;width:140px;height:140px;display:grid;place-items:center;background:radial-gradient(circle,rgba(0,240,255,.16),transparent 70%)}
+.cert .badge img{width:124px;height:124px;object-fit:cover;object-position:50% 50%;filter:drop-shadow(0 0 14px rgba(0,240,255,.45));transition:transform .4s var(--ease)}
+.cert:hover .badge img{transform:scale(1.05) rotate(-2deg)}
+.cert .id{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--mag)}
+.cert h3{font-family:var(--disp);font-size:19px;margin:8px 0 8px;font-weight:700;line-height:1.3}
+.cert .meta{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-bottom:16px}
+.vbtn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;font-family:var(--mono);font-size:12.5px;color:var(--cyan);border:1px solid rgba(0,240,255,.55);clip-path:var(--cut-s);background:rgba(0,240,255,.06);transition:background .2s,color .2s}
+.vbtn:hover{background:rgba(0,240,255,.16);color:#fff}
+
+/* skills: system modules */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.skill{padding:26px 26px 28px}
+.skill .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.skill .mod{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted)}
+.skill .glyph{width:52px;height:52px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:rgba(0,240,255,.14);color:var(--cyan);transition:transform .4s var(--ease)}
+.skill:hover .glyph{transform:rotate(30deg)}
+.skill:hover .glyph svg{transform:rotate(-30deg)}
+.skill .glyph svg{transition:transform .4s var(--ease)}
+.skill.s2 .glyph{background:rgba(255,43,214,.14);color:var(--mag)}
+.skill.s3 .glyph{background:rgba(252,238,10,.12);color:var(--yel)}
+.skill h3{font-family:var(--disp);font-size:19px;margin:0 0 10px;font-weight:700;letter-spacing:.02em}
+.skill p{margin:0 0 18px;color:var(--body);font-size:15.5px;line-height:1.55}
+.tags{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.tag{font-family:var(--mono);font-size:12.5px;padding:6px 10px;color:var(--body);background:rgba(255,255,255,.04);border-left:2px solid var(--cyan)}
+.skill.s2 .tag,.m2 .tag{border-color:var(--mag)}
+.skill.s3 .tag{border-color:var(--yel)}
+
+/* projects: mission select */
+.missions{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.mcol{display:flex;flex-direction:column;gap:14px}
+.mlist{display:flex;flex-direction:column;gap:14px}
+.mitem{display:block;width:100%;text-align:left;padding:18px 20px;border:1px solid var(--line);clip-path:var(--cut-s);background:rgba(12,15,30,.7);position:relative;transition:border-color .2s,background .25s,box-shadow .25s}
+.mitem:hover{border-color:rgba(0,240,255,.5);background:rgba(0,240,255,.06)}
+.mitem .n{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted)}
+.mitem .n .sel{display:none}
+.mitem .mt{display:block;font-family:var(--disp);font-size:15px;margin:6px 0 4px;font-weight:700;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+.mitem .k{display:block;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.mitem[aria-selected="true"]{border-color:var(--cyan);background:linear-gradient(90deg,rgba(0,240,255,.14),rgba(0,240,255,.02));box-shadow:0 0 24px rgba(0,240,255,.18),inset 4px 0 0 var(--cyan)}
+.mitem[aria-selected="true"] .n{color:var(--cyan)}
+.mitem[aria-selected="true"] .n .sel{display:inline}
+.mitem.m2t[aria-selected="true"]{border-color:var(--mag);background:linear-gradient(90deg,rgba(255,43,214,.14),rgba(255,43,214,.02));box-shadow:0 0 24px rgba(255,43,214,.18),inset 4px 0 0 var(--mag)}
+.mitem.m2t[aria-selected="true"] .n{color:var(--mag)}
+.mnote{font-family:var(--mono);font-size:12px;color:var(--muted);padding:4px 6px;line-height:1.6}
+.mdetails{display:flex;flex-direction:column;gap:20px;min-width:0}
+.mdetail{padding:0;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.mdetail[hidden]{display:none}
+.mdetail.show{animation:mfade .4s var(--ease)}
+@keyframes mfade{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.mdetail .pbar{padding:10px 22px}
+.mdetail .pbar b{letter-spacing:.12em}
+.m2 .pbar b{color:var(--mag)}
+.mbody{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding:28px 30px 30px}
+.mbody .kicker{font-size:12px}
+.mbody h3{font-family:var(--disp);font-size:28px;margin:12px 0 12px;font-weight:800;display:flex;align-items:center;gap:12px;flex-wrap:wrap;overflow-wrap:anywhere}
+.beta{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#1a1400;background:var(--yel);padding:4px 8px;clip-path:var(--cut-s);box-shadow:0 0 12px rgba(252,238,10,.5);text-transform:uppercase}
+.mbody p{margin:0 0 18px;color:var(--body);font-size:16px;line-height:1.6}
+.mbody .tags{margin-bottom:20px}
+.mbody .ed{margin-bottom:20px;font-size:12.5px}
+.mbody .foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.btn.sm{height:46px;font-size:12.5px;padding:0 22px}
+.circuit{border:1px dashed rgba(0,240,255,.25);background:rgba(0,0,0,.25);padding:22px;display:flex;flex-direction:column;justify-content:center;gap:0;position:relative;list-style:none;margin:0}
+.circuit .ct{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:16px}
+.node{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:14px;color:var(--ink)}
+.node .d{width:14px;height:14px;border:2px solid var(--cyan);transform:rotate(45deg);box-shadow:0 0 10px var(--cyan);background:rgba(0,240,255,.25);flex:none;transition:background .3s}
+.node:hover .d{background:var(--cyan)}
+.node .x{margin-left:auto;color:var(--muted);font-size:11px}
+.wire{width:2px;height:26px;margin-left:6px;background:linear-gradient(var(--cyan),var(--mag));box-shadow:0 0 8px rgba(0,240,255,.6)}
+.m2 .node .d{border-color:var(--mag);box-shadow:0 0 10px var(--mag);background:rgba(255,43,214,.25)}
+.m2 .node:hover .d{background:var(--mag)}
+.m2 .wire{background:linear-gradient(var(--mag),var(--violet))}
+
+/* writing: data streams */
+.streams{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.stream{display:flex;flex-direction:column;padding:24px 26px 26px}
+.stream .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.stream .top b{color:var(--lime);font-weight:500}
+.stream h3{font-family:var(--disp);font-size:22px;margin:14px 0 8px;font-weight:700}
+.stream p{margin:0 0 16px;color:var(--body);font-size:15px;line-height:1.55;flex:1}
+.stream .url{margin-top:4px;font-family:var(--mono);font-size:13px;color:var(--cyan);display:inline-flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.stream .url .ar{display:inline-block;transition:transform .25s var(--ease)}
+.stream:hover .url .ar{transform:translate(3px,-3px)}
+.stream.w2 .url{color:var(--mag)}
+.stream.w3 .url{color:var(--yel)}
+
+/* links: directory listing */
+.dir{padding:0;overflow:hidden}
+.dir .dhead{display:grid;grid-template-columns:60px 200px minmax(0,1fr) 120px;padding:10px 22px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);background:rgba(0,0,0,.25)}
+.dlist{list-style:none;margin:0;padding:0}
+.dlist li{border-bottom:1px dashed rgba(0,240,255,.12)}
+.dlist li:last-child{border-bottom:0}
+.drow{display:grid;grid-template-columns:60px 200px minmax(0,1fr) 120px;align-items:center;padding:15px 22px;font-family:var(--mono);font-size:14px;position:relative;transition:background .2s,padding-left .25s var(--ease)}
+.drow:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cyan);box-shadow:0 0 10px var(--cyan);transform:scaleY(0);transition:transform .25s var(--ease)}
+.drow:hover{background:rgba(0,240,255,.06)}
+.drow:hover:before{transform:scaleY(1)}
+.drow .n{color:var(--mag)}
+.drow b{font-family:var(--disp);font-size:15px;letter-spacing:.04em}
+.drow .u{color:var(--body);overflow-wrap:anywhere}
+.drow .go{justify-self:end;color:var(--cyan);font-size:12.5px;letter-spacing:.1em;transition:color .2s,transform .25s var(--ease)}
+.drow:hover .go{color:var(--yel);transform:translateX(-4px)}
+
+footer{margin-top:72px;border-top:1px solid var(--line);padding:24px 0 36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+footer p{margin:0}
+footer b{color:var(--cyan);font-weight:500}
+footer a{color:var(--body);padding:4px 0;transition:color .2s}
+footer a:hover{color:var(--cyan)}
+
+/* ---------- command palette ---------- */
+html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
+.pal{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:clamp(16px,11vh,110px) 16px 16px;border:0;background:transparent;color:var(--ink);overflow:hidden;font-family:var(--tech)}
+.pal:not([open]){display:none}
+.pal[open]{display:flex;justify-content:center;align-items:flex-start}
+.pal::backdrop{background:rgba(3,4,10,.76);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.pal-frame{width:min(640px,100%);max-height:100%;display:flex;filter:drop-shadow(0 0 22px rgba(0,240,255,.22)) drop-shadow(8px 8px 0 rgba(255,43,214,.28));animation:palin .22s var(--ease)}
+@keyframes palin{from{opacity:0;transform:translateY(-10px) scale(.985)}to{opacity:1;transform:none}}
+.pal-box{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;max-height:100%;background:linear-gradient(160deg,var(--panel2),var(--panel) 70%);border:1px solid rgba(0,240,255,.5);clip-path:var(--cut)}
+.pal-box:before,.pal-box:after{content:"";position:absolute;width:22px;height:22px;pointer-events:none;z-index:1}
+.pal-box:before{left:0;top:0;border-left:2px solid var(--cyan);border-top:2px solid var(--cyan)}
+.pal-box:after{right:0;bottom:0;border-right:2px solid var(--mag);border-bottom:2px solid var(--mag)}
+.pal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px 8px 18px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.28);font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--yel)}
+.pal-bar h2{margin:0;font:inherit}
+.pal-x{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid rgba(185,195,220,.3);background:rgba(255,255,255,.03);color:var(--body);font-family:var(--mono);font-size:11px;letter-spacing:.1em;transition:color .2s,border-color .2s,background .2s}
+.pal-x:hover{color:var(--ink);border-color:var(--mag);background:rgba(255,43,214,.1)}
+.pal-x:focus-visible{outline-offset:-4px}
+.pal-field{display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line);box-shadow:inset 0 -2px 0 transparent;transition:box-shadow .2s}
+.pal-field:focus-within{box-shadow:inset 0 -2px 0 var(--cyan)}
+.pal-field .pp{font-family:var(--mono);font-size:16px;color:var(--lime);text-shadow:0 0 8px rgba(125,255,106,.6)}
+.pal-in{flex:1;min-width:0;height:56px;border:0;background:transparent;color:var(--ink);font-family:var(--mono);font-size:16px;caret-color:var(--cyan);outline:none}
+.pal-in::placeholder{color:var(--muted);opacity:1}
+.pal-in::-webkit-search-cancel-button{display:none}
+.pal-list{list-style:none;margin:0;padding:8px;overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto;min-height:0;max-height:min(430px,58vh);scrollbar-width:thin;scrollbar-color:rgba(0,240,255,.35) transparent}
+.pal-opt{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:46px;padding:8px 12px;font-family:var(--mono);font-size:13.5px;color:var(--body);border-left:2px solid transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,border-color .15s}
+.pal-opt[hidden]{display:none}
+.pal-opt .g{font-style:normal;text-align:center;color:var(--cyan)}
+.pal-opt.t-proj .g{color:var(--mag)}
+.pal-opt.t-link .g{color:var(--yel)}
+.pal-opt .l{min-width:0;overflow-wrap:anywhere;letter-spacing:.02em}
+.pal-opt .h{font-size:11px;letter-spacing:.1em;color:var(--muted);text-align:right;overflow-wrap:anywhere}
+.pal-opt.active{background:linear-gradient(90deg,rgba(0,240,255,.14),rgba(0,240,255,.02));border-left-color:var(--cyan);color:var(--ink)}
+.pal-opt.active .l{text-shadow:0 0 8px rgba(0,240,255,.55)}
+.pal-opt.t-proj.active{background:linear-gradient(90deg,rgba(255,43,214,.14),rgba(255,43,214,.02));border-left-color:var(--mag)}
+.pal-opt.t-link.active{background:linear-gradient(90deg,rgba(252,238,10,.11),rgba(252,238,10,.02));border-left-color:var(--yel)}
+.pal-empty{margin:0;padding:26px 22px;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.pal-empty b{color:var(--mag);font-weight:500;letter-spacing:.12em}
+.pal-empty[hidden]{display:none}
+.pal-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:9px 18px;border-top:1px solid var(--line);background:rgba(0,0,0,.28);font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+.pal-foot kbd{font-family:var(--mono);font-size:10.5px;padding:1px 5px;margin-right:4px;border:1px solid rgba(185,195,220,.3);color:var(--body)}
+@media (hover:none) and (pointer:coarse){.pal-keys{display:none}}
+
+/* ---------- scroll reveal (only when JS runs) ---------- */
+.js [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+/* ---------- mid widths ---------- */
+@media (max-width:1300px){
+ .cmd kbd{display:none}
+}
+@media (max-width:1240px){
+ .cmd{gap:6px;padding:0 12px}
+ .cmd .cmd-lbl,.cmd kbd{display:none}
+ .hud{gap:20px}
+}
+@media (max-width:1100px){
+ .nav,.idx{display:none}
+ .cmd{margin-left:auto;height:40px}
+ .menu-btn{display:flex;margin-left:0}
+ .hud{padding:0 32px}
+ .wrap{padding:0 32px}
+ .hero{grid-template-columns:380px minmax(0,1fr);gap:40px}
+ .frame img{height:420px}
+ h1{font-size:60px}
+}
+@media (max-width:860px){
+ .hero{grid-template-columns:1fr;gap:30px}
+ .portrait{width:100%;max-width:400px;margin:0 auto}
+ .about,.certs,.missions{grid-template-columns:1fr}
+ .skills,.streams{grid-template-columns:1fr 1fr}
+ .tele{grid-template-columns:1fr 1fr}
+ .tcode{grid-column:1 / -1;border-top:1px dashed rgba(0,240,255,.2)}
+ .t:nth-child(2){border-right:0}
+ .mbody{grid-template-columns:1fr}
+ .dir .dhead,.drow{grid-template-columns:44px 150px minmax(0,1fr) 90px}
+}
+
+/* ---------- mobile ---------- */
+@media (max-width:600px){
+ :root{--hud-h:62px}
+ .hud{padding:0 16px;gap:10px}
+ .logo .mark{width:38px;height:38px}.logo .mark span{width:34px;height:34px;font-size:13px}
+ .logo b{font-size:13px}.logo small{font-size:10px}
+ .cmd{padding:0 10px;font-size:12px}
+ .cmd .cur{width:7px;height:14px}
+ .wrap{padding:0 16px}
+
+ .pal{padding:12px 12px 16px}
+ .pal-bar{padding:6px 8px 6px 14px}
+ .pal-field{padding:0 14px;gap:10px}
+ .pal-in{height:52px}
+ .pal-list{padding:6px;max-height:min(430px,62vh)}
+ .pal-opt{grid-template-columns:20px minmax(0,1fr);gap:4px 10px;padding:8px 10px;font-size:13px}
+ .pal-opt .h{grid-column:2;text-align:left;font-size:10.5px}
+ .pal-foot{padding:8px 14px}
+
+ .hero{gap:26px;padding-top:24px}
+ .portrait{width:min(300px,calc(100% - 12px));padding:14px}
+ .frame img{height:330px}
+ .hudtag{font-size:10px;padding:5px 8px}
+ .hudtag.a{bottom:40px;left:-6px}
+ .hudtag.b{top:30px;right:-6px}
+ .ticks{display:none}
+ .kicker{font-size:11px}
+ .name{font-size:16px;margin:12px 0 6px}
+ h1{font-size:41px;margin-bottom:14px}
+ h1 .l2{-webkit-text-stroke-width:1.5px}
+ .lead{font-size:16px;margin-bottom:18px}
+ .term{font-size:12px;margin-bottom:22px}
+ .term .code{padding:10px 12px}
+ .actions{gap:12px}
+ .btn{height:50px;font-size:12.5px;padding:0 20px}
+ .actions .btn.primary,.actions .btn.ghost{flex:1 1 100%}
+ .btn.sq{width:50px;flex:0 0 50px}
+
+ .tele-wrap{margin-top:40px}
+ .t{padding:24px 16px 16px}
+ .t b{font-size:34px}
+ .t span{font-size:11.5px}
+ .tcode{padding:14px}
+ .ed{font-size:11.5px}
+ .ed-tab{padding:6px 10px}
+ .ed-path{padding:0 10px}
+ .cl{padding-left:2.9em}
+ .cl:before{width:2em}
+
+ .sec{margin-top:52px}
+ .sec-head{margin-bottom:18px;flex-wrap:wrap}
+ .sh{gap:12px}
+ .sh .num{font-size:28px}
+ .sh h2{font-size:21px}
+ .sh .sub{font-size:10.5px}
+ .sec-head .rule{display:none}
+ .sec-link{font-size:12px}
+ .about,.certs,.skills,.streams{grid-template-columns:1fr;gap:14px}
+ .dossier{padding:20px}
+ .dossier p{font-size:15.5px}
+ .pbar{padding:10px 16px}
+ .log ol{padding:10px 16px 14px;font-size:12.5px}
+ .log li{grid-template-columns:34px 1fr;padding:8px 0}
+ .log .chips{padding:0 16px 16px}
+ .cert{grid-template-columns:84px minmax(0,1fr);gap:16px;padding:16px}
+ .cert .badge{width:84px;height:84px}.cert .badge img{width:80px;height:80px}
+ .cert h3{font-size:15.5px}
+ .cert .meta{font-size:11.5px;margin-bottom:12px}
+ .vbtn{padding:0 12px;font-size:12px}
+ .skill{padding:20px}
+ .skill .top{margin-bottom:12px}
+ .skill .glyph{width:44px;height:44px}
+ .missions{gap:12px}
+ .mdetails{gap:14px}
+ .mlist{flex-direction:row;gap:10px}
+ .mitem{flex:1 1 0;min-width:0;padding:12px}
+ .mitem .n{font-size:10px;letter-spacing:.1em}
+ .mitem .mt{font-size:12.5px}
+ .mitem .k{font-size:10.5px}
+ .mnote{display:none}
+ .mdetail .pbar{padding:10px 16px}
+ .mbody{gap:18px;padding:20px 18px 22px}
+ .mbody h3{font-size:21px}
+ .mbody p{font-size:15px}
+ .mbody .foot{gap:12px}
+ .circuit{padding:16px}
+ .node{font-size:13px}
+ .wire{height:18px}
+ .stream{padding:18px 20px}
+ .dir .dhead{display:none}
+ .drow{grid-template-columns:36px minmax(0,1fr) auto;padding:14px;font-size:12.5px;min-height:48px}
+ .drow .u{display:none}
+ .drow b{font-size:14px}
+ footer{margin-top:48px;flex-direction:column;gap:8px;padding-bottom:28px}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}
+ .blink{animation:none!important}
+ .js [data-reveal]{opacity:1!important;transform:none!important}
+ a.panel:hover,.btn:hover{translate:none!important;transform:none!important}
+ .portrait:hover .frame img,.cert:hover .badge img{transform:none!important}
+ .pal-frame{animation:none!important}
+ .treplay{display:none!important}
+}
+</style></head>
 <body>
-<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14.3A8.9 8.9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
-  <symbol id="i-linkedin" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85ZM4.85 13.4V6.17h-2.4v7.23ZM3.65 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25Zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23Z"/></symbol>
-  <symbol id="i-medium" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></symbol>
-  <symbol id="i-dev" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2.5" fill="currentColor" stroke="none"/><path fill="none" stroke="var(--dev-ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M4.6 9h1.2a1.6 1.6 0 0 1 1.6 1.6v2.8A1.6 1.6 0 0 1 5.8 15H4.6ZM12 9h-2.8v6H12M9.2 12h2.3M13.8 9l1.8 6 1.8-6"/></symbol>
-  <symbol id="i-hashnode" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M9 2a4.2 4.2 0 0 1 6 0l7 7a4.2 4.2 0 0 1 0 6l-7 7a4.2 4.2 0 0 1-6 0l-7-7a4.2 4.2 0 0 1 0-6Zm3 6.7A3.3 3.3 0 1 0 12 15.3a3.3 3.3 0 0 0 0-6.6Z"/></symbol>
-  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></symbol>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+ <symbol id="in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.5M12 17v-7M12 13a2.5 2.5 0 0 1 5 0v4"/></symbol>
+ <symbol id="gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.4 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+ <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="3"/><path d="M5 5.5v13c0 1.7 3.1 3 7 3s7-1.3 7-3v-13M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+ <symbol id="bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12v2M15 12v2M2 12v3M22 12v3"/></symbol>
 </svg>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="brand" href="./" aria-label="Prikshit Chaudhary, home">
-      <span class="monogram" aria-hidden="true">PC</span>
-      <span class="brand-text"><strong>Prikshit Chaudhary</strong><small>AI architecture, RAG and agentic AI</small></span>
-    </a>
-    <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg></button>
-    <nav class="site-nav" id="site-nav" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#projects">Projects</a>
-      <a href="#writing">Writing</a>
-      <a href="#links">Links</a>
-      <a class="nav-github" href="https://github.com/synchz" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-    </nav>
-    <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme"><svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
-  </div>
+
+<header class="hud" id="hud">
+ <a class="logo" href="#home" aria-label="Prikshit Chaudhary, back to top"><span class="mark" aria-hidden="true"><span>PC</span></span><span><b>PRIKSHIT</b><small>synchz.github.io</small></span></a>
+ <nav class="nav" aria-label="Sections">
+  <a class="on" aria-current="location" href="#home" data-spy><i>00</i>HOME</a>
+  <a href="#about" data-spy><i>01</i>ABOUT</a>
+  <a href="#certifications" data-spy><i>02</i>CERTS</a>
+  <a href="#skills" data-spy><i>03</i>SKILLS</a>
+  <a href="#projects" data-spy><i>04</i>PROJECTS</a>
+  <a href="#writing" data-spy><i>05</i>WRITING</a>
+  <a href="#links" data-spy><i>06</i>LINKS</a>
+ </nav>
+ <button class="cmd" id="cmd-btn" type="button" aria-label="Open command palette" aria-haspopup="dialog" aria-controls="palette" aria-keyshortcuts="Control+K Meta+K"><span aria-hidden="true">&gt;_</span><span class="cmd-lbl" aria-hidden="true">command</span><kbd aria-hidden="true">Ctrl K</kbd><span class="cur blink" aria-hidden="true"></span></button>
+ <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">MENU</span></button>
+ <nav class="mnav" id="mnav" aria-label="Sections (mobile)" hidden>
+  <a class="on" aria-current="location" href="#home" data-spy><i>00</i>HOME</a>
+  <a href="#about" data-spy><i>01</i>ABOUT</a>
+  <a href="#certifications" data-spy><i>02</i>CERTS</a>
+  <a href="#skills" data-spy><i>03</i>SKILLS</a>
+  <a href="#projects" data-spy><i>04</i>PROJECTS</a>
+  <a href="#writing" data-spy><i>05</i>WRITING</a>
+  <a href="#links" data-spy><i>06</i>LINKS</a>
+ </nav>
 </header>
+<noscript><style>@media (max-width:1100px){.mnav[hidden]{display:grid;position:static}.menu-btn{display:none}}</style></noscript>
 
-<main id="main" class="wrap" tabindex="-1">
+<nav class="idx" aria-label="Section index">
+ <a class="on" aria-current="location" href="#home" data-spy aria-label="00 Home"><span class="nm" aria-hidden="true">Home</span>00</a>
+ <a href="#about" data-spy aria-label="01 About"><span class="nm" aria-hidden="true">About</span>01</a>
+ <a href="#certifications" data-spy aria-label="02 Certifications"><span class="nm" aria-hidden="true">Certs</span>02</a>
+ <a href="#skills" data-spy aria-label="03 Skills"><span class="nm" aria-hidden="true">Skills</span>03</a>
+ <a href="#projects" data-spy aria-label="04 Projects"><span class="nm" aria-hidden="true">Projects</span>04</a>
+ <a href="#writing" data-spy aria-label="05 Writing"><span class="nm" aria-hidden="true">Writing</span>05</a>
+ <a href="#links" data-spy aria-label="06 Links"><span class="nm" aria-hidden="true">Links</span>06</a>
+</nav>
 
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="eyebrow">AI architecture · RAG · Agentic AI</p>
-    <h1 id="hero-title">Prikshit Chaudhary</h1>
-    <p class="intro">AI architecture, RAG and agentic AI. Senior Software Engineer with 11+ years across Android, iOS and cross-platform apps. Claude Certified. <a href="#writing">Learn Agentic AI</a></p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
-      <a class="btn" href="https://github.com/synchz" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+<div class="wrap">
+<main id="main" tabindex="-1">
+ <section id="home" aria-labelledby="hero-title">
+  <div class="hero">
+   <div class="portrait" data-reveal>
+    <div class="brk tl" aria-hidden="true"></div><div class="brk br" aria-hidden="true"></div>
+    <div class="frame"><div class="inner"><img src="assets/prikshit-headshot.jpg" alt="Portrait of Prikshit Chaudhary" width="640" height="640" fetchpriority="high"></div></div>
+    <div class="hudtag a" aria-hidden="true">ID // PRIKSHIT CHAUDHARY</div>
+    <div class="hudtag b">◆ CLAUDE CERTIFIED ×2</div>
+    <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   </div>
+   <div>
+    <div class="kicker" data-reveal style="--d:60ms">AI architecture · RAG · Agentic AI</div>
+    <p class="name" data-reveal style="--d:100ms">&gt; <b>Prikshit Chaudhary</b><span class="cur blink" aria-hidden="true"></span></p>
+    <h1 id="hero-title" data-reveal style="--d:140ms"><span class="l1">Senior</span> <span class="l1">Software</span> <span class="l2">Engineer</span></h1>
+    <p class="lead" data-reveal style="--d:180ms">AI architecture, RAG and agentic AI. 11+ years across Android, iOS and cross-platform apps. Claude Certified.</p>
+    <p class="sr">Terminal: $ whoami, senior software engineer · claude certified. $ cat focus.txt, rag · langgraph · mcp · evaluation · mobile.</p>
+    <div class="term" id="term" data-reveal style="--d:220ms">
+     <div class="tbar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">prikshit@synchz: ~</span><button class="treplay" id="term-replay" type="button" aria-label="Replay terminal typing" hidden><span aria-hidden="true">↻</span> replay</button></div>
+     <div class="code" aria-hidden="true">
+      <div><span class="p">$</span> <span class="c">whoami</span></div>
+      <div class="o">senior software engineer · claude certified</div>
+      <div><span class="p">$</span> <span class="c">cat focus.txt</span></div>
+      <div class="o"><span class="k">rag</span> · <span class="k">langgraph</span> · <span class="k">mcp</span> · <span class="k">evaluation</span> · mobile</div>
+      <div><span class="p">$</span> <span class="cur blink" aria-hidden="true"></span></div>
+     </div>
     </div>
-    <ul class="small-links" aria-label="Key links">
-      <li><a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="https://dev.to/prikshit" target="_blank" rel="noopener">DEV.to<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="https://prikshit.hashnode.dev" target="_blank" rel="noopener">Hashnode<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="https://synchz.github.io/leetcode/" target="_blank" rel="noopener">LeetCode DSA site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-    </ul>
+    <div class="actions" data-reveal style="--d:260ms">
+     <a class="btn primary" href="#projects">View projects <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+     <a class="btn ghost" href="#writing">Learn Agentic AI</a>
+     <a class="btn sq" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg class="ic" aria-hidden="true"><use href="#in"/></svg></a>
+     <a class="btn sq" href="https://github.com/synchz" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)"><svg class="ic" aria-hidden="true"><use href="#gh"/></svg></a>
+    </div>
+   </div>
   </div>
-  <div class="portrait-stage">
-    <picture>
-      <source srcset="assets/prikshit-headshot.webp" type="image/webp">
-      <img class="portrait" src="assets/prikshit-headshot.jpg" alt="Portrait of Prikshit Chaudhary" width="640" height="640" fetchpriority="high">
-    </picture>
-  </div>
-</section>
 
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="section-head"><h2 id="about-title">About</h2></div>
-  <div class="prose">
-    <p>I am a Senior Software Engineer with 11+ years across Android, iOS and cross-platform apps, now focused on AI architecture, RAG and agentic AI. I am Claude Certified.</p>
-    <p>I am building agentic AI labs and exploring RAG, LangGraph, MCP and evaluation. I write about it in public as the <strong>Learn Agentic AI</strong> series.</p>
+  <div class="tele-wrap" data-reveal>
+   <div class="hd" aria-hidden="true">SYS.TELEMETRY</div>
+   <div class="tele">
+    <div class="t"><span class="lbl">EXP</span><b>11+</b><span>Years across Android, iOS and cross-platform apps</span></div>
+    <div class="t"><span class="lbl">CERT</span><b>2</b><span>Claude certifications from Anthropic</span></div>
+    <div class="tcode">
+     <div class="ed" role="group" aria-label="Code sample: profile.ts">
+      <div class="ed-tabs"><span class="ed-tab"><i class="x ts" aria-hidden="true">TS</i>profile.ts</span><span class="ed-path"><a href="https://synchz.github.io/leetcode/" target="_blank" rel="noopener">LeetCode DSA site ↗</a></span></div>
+      <div class="ed-code">
+       <div class="cl"><span class="kw">export const</span> <span class="vr">profile</span> = {</div>
+       <div class="cl">  <span class="vr">role</span>: <span class="str">"Senior Software Engineer"</span>,</div>
+       <div class="cl">  <span class="vr">focus</span>: [<span class="str">"AI architecture"</span>, <span class="str">"RAG"</span>, <span class="str">"Agentic AI"</span>],</div>
+       <div class="cl">  <span class="vr">dsa</span>: <a class="str" href="https://synchz.github.io/leetcode/" target="_blank" rel="noopener">"synchz.github.io/leetcode"</a>,</div>
+       <div class="cl">};</div>
+      </div>
+     </div>
+    </div>
+   </div>
   </div>
-</section>
+ </section>
 
-<section class="section" id="certifications" aria-labelledby="cert-title">
-  <div class="section-head">
-    <h2 id="cert-title">Certifications</h2>
-    <p class="section-note">Anthropic · Credentials on Credly</p>
+ <section class="sec" id="about" aria-labelledby="about-title">
+  <div class="sec-head" data-reveal><div class="sh"><span class="num" aria-hidden="true">01</span><div><h2 id="about-title">About</h2><div class="sub">DOSSIER</div></div></div><div class="rule"></div></div>
+  <div class="about">
+   <div class="panel dossier" data-reveal>
+    <div class="ptag">// PROFILE</div>
+    <p>I am a Senior Software Engineer with <b>11+ years</b> across Android, iOS and cross-platform apps, now focused on AI architecture, RAG and agentic AI. I am Claude Certified.</p>
+    <p>I am building agentic AI labs and exploring RAG, LangGraph, MCP and evaluation. I write about it in public as the <b>Learn Agentic AI</b> series.</p>
+   </div>
+   <div class="panel log" data-reveal style="--d:80ms">
+    <div class="pbar"><b>learn-agentic-ai.log</b><span>SERIES</span></div>
+    <ol>
+     <li><i aria-hidden="true">01</i><span><b>RAG</b> · retrieval-augmented generation</span></li>
+     <li><i aria-hidden="true">02</i><span><b>Agents</b> · agent workflows and tool integrations</span></li>
+     <li><i aria-hidden="true">03</i><span><b>MCP</b> · tool integrations for agents</span></li>
+     <li><i aria-hidden="true">04</i><span><b>Evaluation</b> · checking LLM applications</span></li>
+    </ol>
+    <div class="chips">
+     <a class="chip" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium ↗</a>
+     <a class="chip" href="https://dev.to/prikshit" target="_blank" rel="noopener">DEV.to ↗</a>
+     <a class="chip" href="https://prikshit.hashnode.dev" target="_blank" rel="noopener">Hashnode ↗</a>
+    </div>
+   </div>
   </div>
-  <div class="grid grid-2">
-    <article class="card cert-card">
-      <div class="cert-art"><img src="assets/claude-certified-developer.png" alt="Claude Certified Developer – Foundations badge" width="672" height="352" loading="lazy" decoding="async"></div>
-      <div class="cert-body">
-        <h3>Claude Certified Developer – Foundations</h3>
-        <p class="cert-issuer">Anthropic (via Credly)</p>
-        <p class="cert-date">Issued Dec 12, 2026</p>
-        <a class="cert-link" href="https://www.credly.com/badges/8d18f2f1-db90-4950-9749-d983d54966eb" target="_blank" rel="noopener" aria-label="Verify credential: Claude Certified Developer – Foundations">Verify credential<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </article>
-    <article class="card cert-card">
-      <div class="cert-art"><img src="assets/claude-certified-associate.png" alt="Claude Certified Associate - Foundations badge" width="672" height="352" loading="lazy" decoding="async"></div>
-      <div class="cert-body">
-        <h3>Claude Certified Associate - Foundations</h3>
-        <p class="cert-issuer">Anthropic (via Credly)</p>
-        <p class="cert-date">Issued Dec 6, 2026</p>
-        <a class="cert-link" href="https://www.credly.com/badges/bfec40f7-fce8-42e6-a945-4ac1f7cb1f0b" target="_blank" rel="noopener" aria-label="Verify credential: Claude Certified Associate - Foundations">Verify credential<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </article>
-  </div>
-</section>
+ </section>
 
-<section class="section" id="focus" aria-labelledby="focus-title">
-  <div class="section-head"><h2 id="focus-title">Focus areas and skills</h2></div>
-  <div class="grid grid-3">
-    <article class="card focus-card">
-      <div class="diagram-panel">
-        <svg class="diagram" viewBox="0 0 330 150" role="img" aria-labelledby="dg-mobile-title">
-          <title id="dg-mobile-title">Illustrative mobile app architecture: UI and presentation, then domain and use cases, then data and repository, backed by an API and local cache</title>
-          <rect x="17" y="12" width="76" height="126" rx="13" class="em"/>
-          <path d="M38 24h34M48 126h15" class="mark"/>
-          <rect x="28" y="37" width="54" height="25" rx="5" class="fill-accent"/>
-          <path d="M38 46h32M38 53h16" class="mark"/>
-          <rect x="28" y="68" width="24" height="24" rx="4" class="fill-teal"/>
-          <rect x="58" y="68" width="24" height="24" rx="4" class="fill-alt"/>
-          <path d="M31 106h46" class="mark"/>
-          <path d="M93 27h38m-6-5 6 5-6 5" class="wire"/>
-          <rect x="134" y="13" width="179" height="27" rx="6" class="em"/><text x="223.5" y="31">UI / presentation</text>
-          <path d="M223.5 40v12m-4-5 4 5 4-5" class="wire"/>
-          <rect x="134" y="53" width="179" height="27" rx="6" class="node"/><text x="223.5" y="71">Domain / use cases</text>
-          <path d="M223.5 80v12m-4-5 4 5 4-5" class="wire"/>
-          <rect x="134" y="93" width="179" height="27" rx="6" class="node"/><text x="223.5" y="111">Data / repository</text>
-          <path d="M223.5 120v9" class="wire"/><text class="sub" x="223.5" y="142">API · local cache</text>
-        </svg>
-      </div>
-      <div class="card-body">
-        <h3>Mobile engineering</h3>
-        <p>Android, iOS and cross-platform apps.</p>
-        <ul class="tags" aria-label="Mobile skills">
-          <li>Kotlin</li><li>Java</li><li>Swift</li><li>Flutter</li><li>React Native</li>
-        </ul>
-      </div>
-    </article>
-    <article class="card focus-card">
-      <div class="diagram-panel panel-teal">
-        <svg class="diagram" viewBox="0 0 330 150" role="img" aria-labelledby="dg-rag-title">
-          <title id="dg-rag-title">Retrieval-augmented generation: documents are indexed; a query retrieves context from the index; the query and context go to the LLM, which produces an answer</title>
-          <rect x="18" y="8" width="88" height="32" rx="6" class="node"/><text x="62" y="28">Documents</text>
-          <path d="M106 24h39m-6-4 6 4-6 4" class="teal-wire"/>
-          <path d="M148 16c0-6 16-9 33-9s33 3 33 9v18c0 6-16 9-33 9s-33-3-33-9Z" class="teal-node"/>
-          <ellipse cx="181" cy="16" rx="33" ry="9" class="teal-node"/><text class="sub" x="181" y="36">Index</text>
-          <path d="M181 43v21m-4-6 4 6 4-6" class="teal-wire"/>
-          <rect x="12" y="66" width="78" height="34" rx="6" class="node"/><text x="51" y="87">Query</text>
-          <path d="M90 83h34m-6-4 6 4-6 4" class="teal-wire"/>
-          <rect x="126" y="66" width="110" height="34" rx="6" class="teal-node"/><text x="181" y="87">Retrieve</text>
-          <path d="M236 83h25m-6-4 6 4-6 4" class="teal-wire"/>
-          <rect x="264" y="66" width="54" height="34" rx="6" class="teal-node"/><text x="291" y="87">LLM</text>
-          <text class="sub" x="262" y="57">Query + context</text>
-          <path d="M291 100v16m-4-6 4 6 4-6" class="teal-wire"/>
-          <rect x="249" y="117" width="69" height="26" rx="6" class="node"/><text x="283.5" y="134">Answer</text>
-        </svg>
-      </div>
-      <div class="card-body">
-        <h3>AI architecture and RAG</h3>
-        <p>Retrieval-augmented generation, evaluation and the structure around LLM applications.</p>
-        <ul class="tags" aria-label="AI architecture skills">
-          <li>Python</li><li>LangChain</li><li>RAG</li>
-        </ul>
-      </div>
-    </article>
-    <article class="card focus-card">
-      <div class="diagram-panel">
-        <svg class="diagram" viewBox="0 0 330 150" role="img" aria-labelledby="dg-agent-title">
-          <title id="dg-agent-title">Illustrative agent loop: goal, plan, tool call, evaluate; on pass return the result, otherwise retry and refine the plan</title>
-          <rect x="13" y="14" width="76" height="32" rx="6" class="node"/><text x="51" y="35">Goal</text>
-          <path d="M89 24h27m-6-4 6 4-6 4" class="wire"/>
-          <rect x="118" y="14" width="85" height="32" rx="6" class="em"/><text x="160.5" y="35">Plan</text>
-          <path d="M203 30h25m-6-4 6 4-6 4" class="wire"/>
-          <rect x="230" y="14" width="88" height="32" rx="6" class="node"/><text x="274" y="35">Tool call</text>
-          <path d="M274 46v29m-4-6 4 6 4-6" class="wire"/>
-          <rect x="230" y="77" width="88" height="32" rx="6" class="teal-node"/><text x="274" y="98">Evaluate</text>
-          <path d="M230 93h-25m6-4-6 4 6 4" class="teal-wire"/>
-          <rect x="118" y="77" width="85" height="32" rx="6" class="teal-node"/><text x="160.5" y="98">Result</text>
-          <text class="sub" x="216.5" y="72">Pass</text>
-          <path d="M300 109v26H100V38h14m-6-4 6 4-6 4" class="warm-wire"/>
-          <text class="sub" x="200" y="148">Retry / refine</text>
-        </svg>
-      </div>
-      <div class="card-body">
-        <h3>Agentic AI</h3>
-        <p>Agent workflows, tool integrations and the Learn Agentic AI series.</p>
-        <ul class="tags" aria-label="Agentic AI skills">
-          <li>LangGraph</li><li>MCP</li>
-        </ul>
-      </div>
-    </article>
+ <section class="sec" id="certifications" aria-labelledby="cert-title">
+  <div class="sec-head" data-reveal><div class="sh"><span class="num" aria-hidden="true">02</span><div><h2 id="cert-title">Certifications</h2><div class="sub">ANTHROPIC · CREDENTIALS ON CREDLY</div></div></div><div class="rule"></div></div>
+  <div class="certs">
+   <article class="panel cert" data-reveal><div class="badge"><img src="assets/claude-certified-developer.png" alt="Claude Certified Developer – Foundations badge" width="672" height="352" decoding="async"></div><div><div class="id">CREDENTIAL // 01</div><h3>Claude Certified Developer – Foundations</h3><div class="meta">Anthropic (via Credly) · Issued Dec 12, 2026</div><a class="vbtn" href="https://www.credly.com/badges/8d18f2f1-db90-4950-9749-d983d54966eb" target="_blank" rel="noopener" aria-label="Verify credential: Claude Certified Developer – Foundations (opens in a new tab)">Verify credential <svg class="ic s15" aria-hidden="true"><use href="#ext"/></svg></a></div></article>
+   <article class="panel cert" data-reveal style="--d:80ms"><div class="badge"><img src="assets/claude-certified-associate.png" alt="Claude Certified Associate - Foundations badge" width="672" height="352" decoding="async"></div><div><div class="id">CREDENTIAL // 02</div><h3>Claude Certified Associate - Foundations</h3><div class="meta">Anthropic (via Credly) · Issued Dec 6, 2026</div><a class="vbtn" href="https://www.credly.com/badges/bfec40f7-fce8-42e6-a945-4ac1f7cb1f0b" target="_blank" rel="noopener" aria-label="Verify credential: Claude Certified Associate - Foundations (opens in a new tab)">Verify credential <svg class="ic s15" aria-hidden="true"><use href="#ext"/></svg></a></div></article>
   </div>
-</section>
+ </section>
 
-<section class="section" id="projects" aria-labelledby="projects-title">
-  <div class="section-head">
-    <h2 id="projects-title">Featured open source projects</h2>
-    <p class="section-note"><a href="https://github.com/synchz?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+ <section class="sec" id="skills" aria-labelledby="skills-title">
+  <div class="sec-head" data-reveal><div class="sh"><span class="num" aria-hidden="true">03</span><div><h2 id="skills-title">Focus areas and skills</h2><div class="sub">SYSTEM MODULES</div></div></div><div class="rule"></div></div>
+  <div class="skills">
+   <article class="panel skill" data-reveal><div class="top"><span class="mod">MODULE_01</span><div class="glyph" aria-hidden="true"><svg class="ic s24"><use href="#phone"/></svg></div></div><h3>Mobile engineering</h3><p>Android, iOS and cross-platform apps.</p><ul class="tags" aria-label="Mobile skills"><li class="tag">Kotlin</li><li class="tag">Java</li><li class="tag">Swift</li><li class="tag">Flutter</li><li class="tag">React Native</li></ul></article>
+   <article class="panel skill s2" data-reveal style="--d:80ms"><div class="top"><span class="mod">MODULE_02</span><div class="glyph" aria-hidden="true"><svg class="ic s24"><use href="#db"/></svg></div></div><h3>AI architecture and RAG</h3><p>Retrieval-augmented generation, evaluation and the structure around LLM applications.</p><ul class="tags" aria-label="AI architecture skills"><li class="tag">Python</li><li class="tag">LangChain</li><li class="tag">RAG</li></ul></article>
+   <article class="panel skill s3" data-reveal style="--d:160ms"><div class="top"><span class="mod">MODULE_03</span><div class="glyph" aria-hidden="true"><svg class="ic s24"><use href="#bot"/></svg></div></div><h3>Agentic AI</h3><p>Agent workflows, tool integrations and the Learn Agentic AI series.</p><ul class="tags" aria-label="Agentic AI skills"><li class="tag">LangGraph</li><li class="tag">MCP</li></ul></article>
   </div>
-  <div class="grid grid-2">
-    <article class="card project-card">
-      <div class="project-panel">
-        <svg class="diagram project-diagram" viewBox="0 0 465 95" role="img" aria-labelledby="dg-toolkit-title">
-          <title id="dg-toolkit-title">Conceptual flow: select an architecture, apply skills and agents, then validate</title>
-          <rect x="8" y="17" width="132" height="60" rx="9" class="em"/><path d="M22 38h22m-22 6h15m-15 6h20" class="mark"/><text x="92" y="43">Architecture</text><text class="sub" x="92" y="59">Select</text>
-          <path d="M140 47h23m-6-4 6 4-6 4" class="wire"/>
-          <rect x="165" y="17" width="132" height="60" rx="9" class="node"/><path d="M176 37h18v18h-18zM180 42h10m-10 5h6" class="mark"/><text x="249" y="43">Skills + agents</text><text class="sub" x="249" y="59">Apply</text>
-          <path d="M297 47h23m-6-4 6 4-6 4" class="wire"/>
-          <rect x="322" y="17" width="135" height="60" rx="9" class="teal-node"/><circle cx="344" cy="47" r="10" class="teal-wire"/><path d="m339 47 4 4 7-9" class="teal-wire"/><text x="401" y="43">Validation</text><text class="sub" x="401" y="59">Verify</text>
-        </svg>
-        <div class="flow-compact" role="img" aria-label="Conceptual flow: architecture, skills and agents, validation"><span>Architecture</span><i></i><span>Skills + agents</span><i></i><span>Validation</span></div>
-      </div>
-      <div class="card-body">
-        <p class="card-kicker">Android · Agents</p>
-        <div class="project-title"><h3 class="project-name">Agent Toolkit for Android</h3><span class="status">Early beta</span></div>
-        <p>Reusable skills and agents for Android development. It starts by choosing the right architecture, and keeps honest records of what was actually verified.</p>
-        <ul class="tags" aria-label="Topics">
-          <li>Android</li><li>Skills</li><li>Agents</li>
-        </ul>
-        <a class="card-link" href="https://github.com/synchz/agent-toolkit-for-android" target="_blank" rel="noopener">github.com/synchz/agent-toolkit-for-android<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </article>
-    <article class="card project-card">
-      <div class="project-panel panel-teal">
-        <svg class="diagram project-diagram" viewBox="0 0 465 95" role="img" aria-labelledby="dg-lab-title">
-          <title id="dg-lab-title">Lab subject areas: LLM apps, RAG, agents and evaluation</title>
-          <rect x="5" y="23" width="101" height="49" rx="8" class="teal-node"/><text x="55.5" y="45">LLM apps</text><text class="sub" x="55.5" y="60">Build</text>
-          <path d="M106 47h13m-5-4 5 4-5 4" class="teal-wire"/>
-          <rect x="121" y="23" width="101" height="49" rx="8" class="node"/><text x="171.5" y="45">RAG</text><text class="sub" x="171.5" y="60">Ground</text>
-          <path d="M222 47h13m-5-4 5 4-5 4" class="teal-wire"/>
-          <rect x="237" y="23" width="101" height="49" rx="8" class="node"/><text x="287.5" y="45">Agents</text><text class="sub" x="287.5" y="60">Plan + act</text>
-          <path d="M338 47h13m-5-4 5 4-5 4" class="teal-wire"/>
-          <rect x="353" y="23" width="107" height="49" rx="8" class="teal-node"/><text x="406.5" y="45">Evaluation</text><text class="sub" x="406.5" y="60">Measure</text>
-        </svg>
-        <div class="flow-compact" role="img" aria-label="Lab subject areas: LLM apps, RAG, agents, evaluation"><span>LLM apps</span><i></i><span>RAG</span><i></i><span>Agents</span><i></i><span>Evaluation</span></div>
-      </div>
-      <div class="card-body">
-        <p class="card-kicker">LLM apps · RAG · MCP</p>
-        <div class="project-title"><h3 class="project-name">agentic-ai-engineering-lab</h3></div>
-        <p>A hands-on engineering lab for building production-oriented LLM applications, RAG systems, AI agents, MCP integrations, evaluation frameworks and reliable AI infrastructure.</p>
-        <ul class="tags" aria-label="Topics">
-          <li>LLM apps</li><li>RAG</li><li>MCP</li><li>Evaluation</li>
-        </ul>
-        <a class="card-link" href="https://github.com/synchz/agentic-ai-engineering-lab" target="_blank" rel="noopener">github.com/synchz/agentic-ai-engineering-lab<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </article>
-  </div>
-</section>
+ </section>
 
-<section class="section" id="writing" aria-labelledby="writing-title">
-  <div class="section-head">
-    <h2 id="writing-title">Writing</h2>
-    <p class="section-note">Where I write the Learn Agentic AI series</p>
+ <section class="sec" id="projects" aria-labelledby="projects-title">
+  <div class="sec-head" data-reveal><div class="sh"><span class="num" aria-hidden="true">04</span><div><h2 id="projects-title">Featured projects</h2><div class="sub">OPEN SOURCE · MISSION SELECT</div></div></div><div class="rule"></div><a class="sec-link" href="https://github.com/synchz?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub <svg class="ic s16" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+  <div class="missions" data-reveal>
+   <div class="mcol">
+    <div class="mlist" role="tablist" aria-label="Featured projects" aria-orientation="vertical">
+     <button class="mitem" type="button" role="tab" id="tab-m1" aria-controls="panel-m1" aria-selected="true" tabindex="0"><span class="n">MISSION_01<span class="sel"> · SELECTED</span></span><span class="mt">Agent Toolkit for Android</span><span class="k">Android · Agents · Early beta</span></button>
+     <button class="mitem m2t" type="button" role="tab" id="tab-m2" aria-controls="panel-m2" aria-selected="false" tabindex="-1"><span class="n">MISSION_02<span class="sel"> · SELECTED</span></span><span class="mt">agentic-ai-engineering-lab</span><span class="k">LLM apps · RAG · MCP</span></button>
+    </div>
+    <p class="mnote">Pick a mission to switch its details, flow and repository link. Arrow keys move between missions.</p>
+   </div>
+   <div class="mdetails">
+    <div class="panel mdetail" id="panel-m1" role="tabpanel" aria-labelledby="tab-m1" tabindex="0">
+     <div class="pbar"><b>MISSION_01 // DETAILS</b><span>github.com/synchz</span></div>
+     <div class="mbody">
+      <div>
+       <div class="kicker">Android · Agents</div>
+       <h3>Agent Toolkit for Android <span class="beta">Early beta</span></h3>
+       <p>Reusable skills and agents for Android development. It starts by choosing the right architecture, and keeps honest records of what was actually verified.</p>
+       <ul class="tags" aria-label="Topics"><li class="tag">Android</li><li class="tag">Skills</li><li class="tag">Agents</li></ul>
+       <div class="ed" role="group" aria-label="Code sample: clone the repository">
+        <div class="ed-tabs"><span class="ed-tab"><i class="x sh" aria-hidden="true">$_</i>terminal</span><span class="ed-path">bash</span></div>
+        <div class="ed-code">
+         <div class="cl"><span class="com"># clone the repository</span></div>
+         <div class="cl"><span class="fn">git</span> clone <span class="str">https://github.com/synchz/agent-toolkit-for-android</span></div>
+        </div>
+       </div>
+       <div class="foot"><a class="btn primary sm" href="https://github.com/synchz/agent-toolkit-for-android" target="_blank" rel="noopener">View on GitHub <svg class="ic s16" aria-hidden="true"><use href="#ext"/></svg></a></div>
+      </div>
+      <div class="circuit">
+       <div class="ct">FLOW</div>
+       <div class="node"><span class="d" aria-hidden="true"></span>Architecture<span class="x" aria-hidden="true">01</span></div><div class="wire" aria-hidden="true"></div>
+       <div class="node"><span class="d" aria-hidden="true"></span>Skills + agents<span class="x" aria-hidden="true">02</span></div><div class="wire" aria-hidden="true"></div>
+       <div class="node"><span class="d" aria-hidden="true"></span>Validation<span class="x" aria-hidden="true">03</span></div>
+      </div>
+     </div>
+    </div>
+    <div class="panel mdetail m2" id="panel-m2" role="tabpanel" aria-labelledby="tab-m2" tabindex="0">
+     <div class="pbar"><b>MISSION_02 // DETAILS</b><span>github.com/synchz</span></div>
+     <div class="mbody">
+      <div>
+       <div class="kicker">LLM apps · RAG · MCP</div>
+       <h3>agentic-ai-engineering-lab</h3>
+       <p>A hands-on engineering lab for building production-oriented LLM applications, RAG systems, AI agents, MCP integrations, evaluation frameworks and reliable AI infrastructure.</p>
+       <ul class="tags" aria-label="Topics"><li class="tag">LLM apps</li><li class="tag">RAG</li><li class="tag">MCP</li><li class="tag">Evaluation</li></ul>
+       <div class="ed" role="group" aria-label="Code sample: clone the repository">
+        <div class="ed-tabs"><span class="ed-tab"><i class="x sh" aria-hidden="true">$_</i>terminal</span><span class="ed-path">bash</span></div>
+        <div class="ed-code">
+         <div class="cl"><span class="com"># clone the repository</span></div>
+         <div class="cl"><span class="fn">git</span> clone <span class="str">https://github.com/synchz/agentic-ai-engineering-lab</span></div>
+        </div>
+       </div>
+       <div class="foot"><a class="btn ghost sm" href="https://github.com/synchz/agentic-ai-engineering-lab" target="_blank" rel="noopener">View on GitHub <svg class="ic s16" aria-hidden="true"><use href="#ext"/></svg></a></div>
+      </div>
+      <div class="circuit">
+       <div class="ct">LAB AREAS</div>
+       <div class="node"><span class="d" aria-hidden="true"></span>LLM apps<span class="x" aria-hidden="true">01</span></div><div class="wire" aria-hidden="true"></div>
+       <div class="node"><span class="d" aria-hidden="true"></span>RAG<span class="x" aria-hidden="true">02</span></div><div class="wire" aria-hidden="true"></div>
+       <div class="node"><span class="d" aria-hidden="true"></span>Agents<span class="x" aria-hidden="true">03</span></div><div class="wire" aria-hidden="true"></div>
+       <div class="node"><span class="d" aria-hidden="true"></span>Evaluation<span class="x" aria-hidden="true">04</span></div>
+      </div>
+     </div>
+    </div>
+   </div>
   </div>
-  <div class="grid grid-3">
-    <article class="card write-card">
-      <div class="write-head"><span class="platform-icon" aria-hidden="true"><svg class="icon"><use href="#i-medium"/></svg></span><div><p class="card-kicker">Blog</p><h3>Medium</h3></div></div>
-      <p>Articles on agentic AI, RAG and AI architecture.</p>
-      <a class="card-link" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">medium.com/@ai.prikshit<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </article>
-    <article class="card write-card">
-      <div class="write-head"><span class="platform-icon" aria-hidden="true"><svg class="icon"><use href="#i-dev"/></svg></span><div><p class="card-kicker">Community</p><h3>DEV.to</h3></div></div>
-      <p>Posts on agentic AI and engineering for the developer community.</p>
-      <a class="card-link" href="https://dev.to/prikshit" target="_blank" rel="noopener">dev.to/prikshit<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </article>
-    <article class="card write-card">
-      <div class="write-head"><span class="platform-icon" aria-hidden="true"><svg class="icon"><use href="#i-hashnode"/></svg></span><div><p class="card-kicker">Blog</p><h3>Hashnode</h3></div></div>
-      <p>Notes from building in public with agentic AI.</p>
-      <a class="card-link" href="https://prikshit.hashnode.dev" target="_blank" rel="noopener">prikshit.hashnode.dev<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </article>
+ </section>
+
+ <section class="sec" id="writing" aria-labelledby="writing-title">
+  <div class="sec-head" data-reveal><div class="sh"><span class="num" aria-hidden="true">05</span><div><h2 id="writing-title">Writing</h2><div class="sub">WHERE I WRITE THE LEARN AGENTIC AI SERIES</div></div></div><div class="rule"></div></div>
+  <div class="streams">
+   <a class="panel stream" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener" data-reveal><span class="top"><span>BLOG</span><b>STREAM_01</b></span><h3>Medium</h3><p>Articles on agentic AI, RAG and AI architecture.</p><span class="url">medium.com/@ai.prikshit <span class="ar" aria-hidden="true">↗</span></span></a>
+   <a class="panel stream w2" href="https://dev.to/prikshit" target="_blank" rel="noopener" data-reveal style="--d:80ms"><span class="top"><span>COMMUNITY</span><b>STREAM_02</b></span><h3>DEV.to</h3><p>Posts on agentic AI and engineering for the developer community.</p><span class="url">dev.to/prikshit <span class="ar" aria-hidden="true">↗</span></span></a>
+   <a class="panel stream w3" href="https://prikshit.hashnode.dev" target="_blank" rel="noopener" data-reveal style="--d:160ms"><span class="top"><span>BLOG</span><b>STREAM_03</b></span><h3>Hashnode</h3><p>Notes from building in public with agentic AI.</p><span class="url">prikshit.hashnode.dev <span class="ar" aria-hidden="true">↗</span></span></a>
   </div>
-</section>
+ </section>
 
-<section class="section" id="links" aria-labelledby="links-title">
-  <div class="section-head"><h2 id="links-title">Find me online</h2></div>
-  <ul class="grid grid-3 links-grid">
-    <li><a class="card link-card" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg class="icon"><use href="#i-linkedin"/></svg></span><span class="link-text"><strong>LinkedIn</strong><span class="url">linkedin.com/in/prikshit-k</span></span><svg class="icon link-exit" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-    <li><a class="card link-card" href="https://github.com/synchz" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg class="icon"><use href="#i-github"/></svg></span><span class="link-text"><strong>GitHub</strong><span class="url">github.com/synchz</span></span><svg class="icon link-exit" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-    <li><a class="card link-card" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg class="icon"><use href="#i-medium"/></svg></span><span class="link-text"><strong>Medium</strong><span class="url">medium.com/@ai.prikshit</span></span><svg class="icon link-exit" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-    <li><a class="card link-card" href="https://dev.to/prikshit" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg class="icon"><use href="#i-dev"/></svg></span><span class="link-text"><strong>DEV.to</strong><span class="url">dev.to/prikshit</span></span><svg class="icon link-exit" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-    <li><a class="card link-card" href="https://prikshit.hashnode.dev" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg class="icon"><use href="#i-hashnode"/></svg></span><span class="link-text"><strong>Hashnode</strong><span class="url">prikshit.hashnode.dev</span></span><svg class="icon link-exit" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-    <li><a class="card link-card" href="https://synchz.github.io/leetcode/" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span><span class="link-text"><strong>LeetCode DSA site</strong><span class="url">synchz.github.io/leetcode</span></span><svg class="icon link-exit" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-  </ul>
-</section>
-
+ <section class="sec" id="links" aria-labelledby="links-title">
+  <div class="sec-head" data-reveal><div class="sh"><span class="num" aria-hidden="true">06</span><div><h2 id="links-title">Find me online</h2><div class="sub">DIRECTORY LISTING</div></div></div><div class="rule"></div></div>
+  <div class="panel dir" data-reveal>
+   <div class="dhead" aria-hidden="true"><span>#</span><span>NAME</span><span>ADDRESS</span><span style="text-align:right">OPEN</span></div>
+   <ul class="dlist">
+    <li><a class="drow" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener"><span class="n" aria-hidden="true">01</span><b>LinkedIn</b><span class="u">linkedin.com/in/prikshit-k</span><span class="go" aria-hidden="true">OPEN ↗</span></a></li>
+    <li><a class="drow" href="https://github.com/synchz" target="_blank" rel="noopener"><span class="n" aria-hidden="true">02</span><b>GitHub</b><span class="u">github.com/synchz</span><span class="go" aria-hidden="true">OPEN ↗</span></a></li>
+    <li><a class="drow" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener"><span class="n" aria-hidden="true">03</span><b>Medium</b><span class="u">medium.com/@ai.prikshit</span><span class="go" aria-hidden="true">OPEN ↗</span></a></li>
+    <li><a class="drow" href="https://dev.to/prikshit" target="_blank" rel="noopener"><span class="n" aria-hidden="true">04</span><b>DEV.to</b><span class="u">dev.to/prikshit</span><span class="go" aria-hidden="true">OPEN ↗</span></a></li>
+    <li><a class="drow" href="https://prikshit.hashnode.dev" target="_blank" rel="noopener"><span class="n" aria-hidden="true">05</span><b>Hashnode</b><span class="u">prikshit.hashnode.dev</span><span class="go" aria-hidden="true">OPEN ↗</span></a></li>
+    <li><a class="drow" href="https://synchz.github.io/leetcode/" target="_blank" rel="noopener"><span class="n" aria-hidden="true">06</span><b>LeetCode DSA</b><span class="u">synchz.github.io/leetcode</span><span class="go" aria-hidden="true">OPEN ↗</span></a></li>
+   </ul>
+  </div>
+ </section>
 </main>
-<footer class="site-footer">
-  <div class="wrap footer-row">
-    <p>&copy; <span id="year">2026</span> Prikshit Chaudhary</p>
-    <p><a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a> · <a href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/synchz" target="_blank" rel="noopener">GitHub</a></p>
+
+<footer><p>© 2026 Prikshit Chaudhary</p><p><b aria-hidden="true">&gt;_</b> <a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a> · <a href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/synchz" target="_blank" rel="noopener">GitHub</a></p></footer>
+</div>
+
+<dialog class="pal" id="palette" role="dialog" aria-modal="true" aria-labelledby="pal-title">
+ <div class="pal-frame">
+  <div class="pal-box">
+   <div class="pal-bar"><h2 id="pal-title">// COMMAND PALETTE</h2><button class="pal-x" id="pal-close" type="button" aria-label="Close command palette">ESC <span aria-hidden="true">✕</span></button></div>
+   <div class="pal-field"><span class="pp" aria-hidden="true">&gt;</span><input class="pal-in" id="pal-input" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" aria-label="Search commands" placeholder="Type a section, project or link" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></div>
+   <ul class="pal-list" id="pal-list" role="listbox" aria-label="Commands"></ul>
+   <p class="pal-empty" id="pal-empty" hidden><b>NO MATCH</b><br>No command matches “<span id="pal-q"></span>”. Try “projects” or “github”.</p>
+   <div class="pal-foot"><span class="pal-keys"><kbd>↑</kbd><kbd>↓</kbd>select · <kbd>↵</kbd>run · <kbd>esc</kbd>close</span><span id="pal-count" aria-live="polite">15 commands</span></div>
   </div>
-</footer>
-<script src="app.js" defer></script>
-</body>
-</html>
+ </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var hud = document.getElementById('hud');
+
+  /* ---- scroll spy: nav, mobile menu and side index ---- */
+  var spyLinks = Array.prototype.slice.call(document.querySelectorAll('a[data-spy]'));
+  var ids = [];
+  spyLinks.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    if (ids.indexOf(id) === -1 && document.getElementById(id)) ids.push(id);
+  });
+  var sections = ids.map(function (id) { return document.getElementById(id); });
+  var current = null;
+
+  function setActive(id) {
+    if (id === current) return;
+    current = id;
+    spyLinks.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+  }
+  function spy() {
+    var line = hud.offsetHeight + window.innerHeight * 0.3;
+    var id = ids[0];
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= line) id = ids[i];
+    }
+    if (window.innerHeight + window.scrollY >= root.scrollHeight - 4) id = ids[ids.length - 1];
+    setActive(id);
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () { ticking = false; spy(); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  spy();
+
+  /* ---- mobile menu ---- */
+  var menuBtn = document.getElementById('menu-btn');
+  var menu = document.getElementById('mnav');
+  var menuLbl = menuBtn.querySelector('.lbl');
+  var desktopMQ = window.matchMedia('(min-width: 1101px)');
+
+  function isOpen() { return menuBtn.getAttribute('aria-expanded') === 'true'; }
+  function openMenu() {
+    menu.hidden = false;
+    menuBtn.setAttribute('aria-expanded', 'true');
+    menuLbl.textContent = 'CLOSE';
+  }
+  function closeMenu(returnFocus) {
+    if (!isOpen()) return;
+    menu.hidden = true;
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuLbl.textContent = 'MENU';
+    if (returnFocus) menuBtn.focus();
+  }
+  menuBtn.addEventListener('click', function () { if (isOpen()) closeMenu(false); else openMenu(); });
+  menu.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    closeMenu(false);
+    /* the link is hidden now: jump like a palette section command so focus lands on the heading, not on body */
+    var id = a.getAttribute('href').slice(1);
+    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || ids.indexOf(id) === -1) return;
+    e.preventDefault();
+    goTo(id);
+    focusHeading(id);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) { closeMenu(true); }
+  });
+  document.addEventListener('click', function (e) {
+    if (isOpen() && !menu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu(false);
+  });
+  function onDesktop() { if (desktopMQ.matches) closeMenu(false); }
+  if (desktopMQ.addEventListener) desktopMQ.addEventListener('change', onDesktop);
+  else if (desktopMQ.addListener) desktopMQ.addListener(onDesktop);
+
+  /* ---- in-page links: highlight the target right away ---- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (ids.indexOf(id) !== -1) setActive(id);
+  });
+
+  /* ---- project selection (tabs) ---- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.mlist [role="tab"]'));
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (panel) {
+        var wasHidden = panel.hidden;
+        panel.hidden = !on;
+        if (on && wasHidden) {
+          panel.classList.remove('show');
+          void panel.offsetWidth;
+          panel.classList.add('show');
+        }
+      }
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectTab(tab, false); });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); selectTab(next, true); }
+    });
+  });
+  var initial = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+  if (initial) selectTab(initial, false);
+
+  /* ---- scroll reveal ---- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  function showAll() { revealEls.forEach(function (el) { el.classList.add('in'); }); }
+  if (reduceMQ.matches || !('IntersectionObserver' in window)) {
+    showAll();
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+  var onReduce = function () { if (reduceMQ.matches) { showAll(); finishTyping(); } };
+  if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', onReduce);
+  else if (reduceMQ.addListener) reduceMQ.addListener(onReduce);
+
+  /* ---- section jump used by the palette ---- */
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (location.hash !== '#' + id && window.history && history.pushState) history.pushState(null, '', '#' + id);
+    el.scrollIntoView({ block: 'start' }); /* smooth only via the CSS scroll-behavior (no-preference) */
+    setActive(id);
+  }
+  /* after a palette jump, move keyboard focus to the section heading (focusable, but not in the Tab order) */
+  function focusHeading(id) {
+    var el = document.getElementById(id);
+    var h = el && document.getElementById(el.getAttribute('aria-labelledby') || '');
+    var target = h || el;
+    if (!target) return;
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  }
+
+  /* ---- command palette ---- */
+  var pal = document.getElementById('palette');
+  var palInput = document.getElementById('pal-input');
+  var palList = document.getElementById('pal-list');
+  var palEmpty = document.getElementById('pal-empty');
+  var palQ = document.getElementById('pal-q');
+  var palCount = document.getElementById('pal-count');
+  var palClose = document.getElementById('pal-close');
+  var cmdBtn = document.getElementById('cmd-btn');
+  var isMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent || '');
+  var kbd = cmdBtn.querySelector('kbd');
+  if (kbd && isMac) kbd.textContent = '⌘K';
+
+  function sec(id, label, num, kw) {
+    return { type: 'sec', glyph: '#', label: 'Go to ' + label, hint: 'SECTION ' + num, kw: kw, nav: true, run: function () { goTo(id); focusHeading(id); } };
+  }
+  function proj(n, label, kw) {
+    return { type: 'proj', glyph: '◆', label: 'Select MISSION_0' + n + ' · ' + label, hint: 'PROJECT', kw: kw, nav: true, run: function () {
+      var tab = document.getElementById('tab-m' + n);
+      if (tab) selectTab(tab, false);
+      goTo('projects');
+      if (tab) tab.focus({ preventScroll: true });
+    } };
+  }
+  function ext(label, url, kw) {
+    return { type: 'link', glyph: '↗', label: 'Open ' + label, hint: url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, ''), kw: kw + ' link external', url: url, run: function () {
+      window.open(url, '_blank', 'noopener');
+    } };
+  }
+  var commands = [
+    sec('home', 'Home', '00', 'top hero start senior software engineer'),
+    sec('about', 'About', '01', 'dossier profile learn agentic ai series'),
+    sec('certifications', 'Certifications', '02', 'certs credentials claude certified anthropic credly badges'),
+    sec('skills', 'Skills', '03', 'focus areas modules mobile ai architecture rag agentic'),
+    sec('projects', 'Projects', '04', 'featured open source missions repositories'),
+    sec('writing', 'Writing', '05', 'blog articles medium dev.to hashnode'),
+    sec('links', 'Links', '06', 'find me online directory contact'),
+    proj(1, 'Agent Toolkit for Android', 'project android agents skills early beta'),
+    proj(2, 'agentic-ai-engineering-lab', 'project llm apps rag mcp evaluation lab'),
+    ext('LinkedIn', 'https://www.linkedin.com/in/prikshit-k/', 'profile'),
+    ext('GitHub', 'https://github.com/synchz', 'code repositories'),
+    ext('Medium', 'https://medium.com/@ai.prikshit', 'blog writing articles'),
+    ext('DEV.to', 'https://dev.to/prikshit', 'dev to blog writing posts'),
+    ext('Hashnode', 'https://prikshit.hashnode.dev', 'blog writing notes'),
+    ext('LeetCode DSA', 'https://synchz.github.io/leetcode/', 'leetcode dsa algorithms data structures')
+  ];
+
+  commands.forEach(function (c, i) {
+    var li = document.createElement('li');
+    li.className = 'pal-opt t-' + c.type;
+    li.id = 'pal-opt-' + i;
+    li.setAttribute('role', 'option');
+    li.setAttribute('aria-selected', 'false');
+    li.setAttribute('data-cmd', String(i));
+    var g = document.createElement('i'); g.className = 'g'; g.setAttribute('aria-hidden', 'true'); g.textContent = c.glyph;
+    var l = document.createElement('span'); l.className = 'l'; l.textContent = c.label;
+    if (c.url) li.setAttribute('aria-label', c.label + ', ' + c.hint + ' (opens in a new tab)');
+    var h = document.createElement('span'); h.className = 'h'; h.textContent = c.hint;
+    if (c.url) h.setAttribute('aria-hidden', 'true');
+    li.appendChild(g); li.appendChild(l); li.appendChild(h);
+    c.el = li;
+    c.hay = (c.label + ' ' + c.hint + ' ' + c.kw).toLowerCase();
+    palList.appendChild(li);
+  });
+
+  var visible = commands.slice();
+  var activeIdx = 0;
+  var opener = null;
+
+  function setActiveOpt(i) {
+    commands.forEach(function (c) { c.el.classList.remove('active'); c.el.setAttribute('aria-selected', 'false'); });
+    if (!visible.length) { activeIdx = -1; palInput.removeAttribute('aria-activedescendant'); return; }
+    activeIdx = (i + visible.length) % visible.length;
+    var el = visible[activeIdx].el;
+    el.classList.add('active');
+    el.setAttribute('aria-selected', 'true');
+    palInput.setAttribute('aria-activedescendant', el.id);
+    /* keep the active row in view inside the list only (never scroll the page) */
+    var top = el.offsetTop - palList.offsetTop, bottom = top + el.offsetHeight;
+    if (top < palList.scrollTop + 6) palList.scrollTop = Math.max(0, top - 6);
+    else if (bottom > palList.scrollTop + palList.clientHeight - 6) palList.scrollTop = bottom - palList.clientHeight + 6;
+  }
+  function filter() {
+    var q = palInput.value.trim().toLowerCase();
+    var terms = q ? q.split(/\s+/) : [];
+    var hits = commands.filter(function (c) {
+      return terms.every(function (t) { return c.hay.indexOf(t) !== -1; });
+    });
+    /* rows whose label matches the whole query go first; otherwise keep the list order */
+    if (q) {
+      hits = hits.filter(function (c) { return c.label.toLowerCase().indexOf(q) !== -1; })
+        .concat(hits.filter(function (c) { return c.label.toLowerCase().indexOf(q) === -1; }));
+    }
+    commands.forEach(function (c) { c.el.hidden = hits.indexOf(c) === -1; });
+    hits.forEach(function (c) { palList.appendChild(c.el); }); /* DOM order follows rank */
+    visible = hits;
+    palEmpty.hidden = hits.length > 0;
+    palList.hidden = hits.length === 0;
+    palInput.setAttribute('aria-expanded', hits.length ? 'true' : 'false');
+    palQ.textContent = palInput.value.trim();
+    palCount.textContent = hits.length === 1 ? '1 command' : hits.length + ' commands';
+    palList.scrollTop = 0;
+    setActiveOpt(0);
+  }
+  function isPalOpen() { return pal.hasAttribute('open'); }
+  /* true when el is in the document, not hidden and rendered (so focus can really land on it) */
+  function canFocus(el) {
+    if (!el || !document.contains(el) || typeof el.focus !== 'function' || el.closest('[hidden]')) return false;
+    if (typeof el.checkVisibility === 'function') return el.checkVisibility({ visibilityProperty: true });
+    return el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+  }
+  function openPalette(from) {
+    if (isPalOpen()) { palInput.focus(); palInput.select(); return; }
+    opener = from || (document.activeElement !== document.body ? document.activeElement : null);
+    closeMenu(false);
+    palInput.value = '';
+    filter();
+    root.classList.add('pal-lock');
+    if (typeof pal.showModal === 'function') pal.showModal(); else pal.setAttribute('open', '');
+    cmdBtn.classList.add('is-open');
+    palInput.focus();
+  }
+  /* keepFocus: the command that follows moves focus itself, so do not send it back to the opener */
+  function closePalette(keepFocus) {
+    if (!isPalOpen()) return;
+    if (typeof pal.close === 'function') pal.close(); else pal.removeAttribute('open');
+    root.classList.remove('pal-lock');
+    cmdBtn.classList.remove('is-open');
+    var back = opener;
+    opener = null;
+    if (keepFocus === true || !back) return;
+    /* an opener inside the now closed mobile menu (or otherwise gone) falls back to a visible header button */
+    if (!canFocus(back)) back = canFocus(menuBtn) ? menuBtn : canFocus(cmdBtn) ? cmdBtn : null;
+    if (back) back.focus({ preventScroll: true });
+  }
+  function runCommand(c) {
+    if (!c) return;
+    closePalette(!!c.nav);
+    c.run();
+  }
+
+  cmdBtn.addEventListener('click', function () { openPalette(cmdBtn); });
+  palClose.addEventListener('click', closePalette);
+  palInput.addEventListener('input', filter);
+  palInput.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActiveOpt(activeIdx + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActiveOpt(activeIdx - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (!e.isComposing && activeIdx > -1) runCommand(visible[activeIdx]); }
+  });
+  /* keep focus in the input when a row is pressed, then run it on click/tap */
+  palList.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  palList.addEventListener('click', function (e) {
+    var li = e.target.closest('.pal-opt');
+    if (li) runCommand(commands[+li.getAttribute('data-cmd')]);
+  });
+  palList.addEventListener('mousemove', function (e) {
+    var li = e.target.closest('.pal-opt');
+    if (!li) return;
+    var i = visible.indexOf(commands[+li.getAttribute('data-cmd')]);
+    if (i !== -1 && i !== activeIdx) setActiveOpt(i);
+  });
+  /* backdrop: a press that starts and ends outside the box closes the palette */
+  var downOnBackdrop = false;
+  pal.addEventListener('pointerdown', function (e) { downOnBackdrop = e.target === pal || !e.target.closest('.pal-box'); });
+  pal.addEventListener('click', function (e) {
+    var outside = e.target === pal || !e.target.closest('.pal-box');
+    if (outside && downOnBackdrop) closePalette();
+    downOnBackdrop = false;
+  });
+  /* Escape (handled here so focus goes back to the opener) and a focus trap for Tab */
+  pal.addEventListener('cancel', function (e) { e.preventDefault(); closePalette(); });
+  pal.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closePalette(); return; }
+    if (e.key !== 'Tab') return;
+    var f = [palInput, palClose];
+    var i = f.indexOf(document.activeElement);
+    e.preventDefault();
+    f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  });
+  pal.addEventListener('close', function () { root.classList.remove('pal-lock'); cmdBtn.classList.remove('is-open'); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented) return;
+    var k = e.key;
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (k === 'k' || k === 'K')) {
+      e.preventDefault();
+      openPalette(null);
+    }
+  });
+
+  /* ---- typing terminal ---- */
+  var term = document.getElementById('term');
+  var termCode = term.querySelector('.code');
+  var replayBtn = document.getElementById('term-replay');
+  var chars = [];   /* one span per character, in typing order */
+  var total = 0;
+  var typedTo = 0;
+  var typeTimer = null;
+  var delays = [];
+
+  /* Each character gets its own span. An untyped span is empty and shows its character through a
+     hidden ::after, so it keeps its exact width; typing only fills spans in, nothing in the layout moves. */
+  function prepTyping() {
+    if (chars.length) return;
+    var walker = document.createTreeWalker(termCode, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) {
+      var n = walker.currentNode;
+      if (/\n/.test(n.data) && !n.data.trim()) continue; /* source indentation between lines */
+      nodes.push(n);
+    }
+    var prevLine = null;
+    nodes.forEach(function (n) {
+      var line = n.parentNode.closest('.code > div');
+      var out = line.classList.contains('o');
+      var prompt = n.parentNode.classList.contains('p');
+      var frag = document.createDocumentFragment();
+      for (var c = 0; c < n.data.length; c++) {
+        var ch = n.data.charAt(c);
+        var span = document.createElement('span');
+        span.className = 'tch';
+        span.setAttribute('data-c', ch);
+        frag.appendChild(span);
+        /* timing: commands type slowly, output prints quickly, prompts and spaces between them come at once */
+        var d = prompt || !n.data.trim() ? 0 : out ? 14 : 58 + ((c * 37) % 5) * 9;
+        if (c === 0 && prevLine && prevLine !== line) d += out ? 260 : 420; /* "enter" pause before a new line */
+        chars.push({ el: span, ch: ch });
+        delays.push(d);
+      }
+      prevLine = line;
+      n.parentNode.replaceChild(frag, n);
+    });
+    total = chars.length;
+  }
+  function render(k) {
+    for (var i = 0; i < total; i++) {
+      var want = i < k ? chars[i].ch : '';
+      if (chars[i].el.textContent !== want) chars[i].el.textContent = want;
+      chars[i].el.classList.toggle('at', i === k);
+    }
+    typedTo = k;
+  }
+  function finishTyping() {
+    if (typeTimer) { clearTimeout(typeTimer); typeTimer = null; }
+    if (!chars.length) return;
+    render(total);
+    term.classList.remove('typing');
+  }
+  function step() {
+    typeTimer = null;
+    var k = typedTo + 1;
+    while (k < total && delays[k] === 0) k++; /* zero-delay characters come along */
+    render(Math.min(k, total));
+    if (typedTo >= total) { finishTyping(); return; }
+    typeTimer = setTimeout(step, delays[typedTo]);
+  }
+  function startTyping(wait) {
+    if (reduceMQ.matches) { finishTyping(); return; }
+    prepTyping();
+    if (typeTimer) clearTimeout(typeTimer);
+    term.classList.add('typing');
+    render(0);
+    typeTimer = setTimeout(step, wait);
+  }
+  if (!reduceMQ.matches && typeof document.createTreeWalker === 'function') {
+    replayBtn.hidden = false;
+    startTyping(650);
+    replayBtn.addEventListener('click', function () { startTyping(250); });
+    termCode.addEventListener('click', function () { if (term.classList.contains('typing')) finishTyping(); });
+  }
+})();
+</script>
+</body></html>
