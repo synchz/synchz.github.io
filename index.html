@@ -150,7 +150,7 @@ h1 .l2:after{content:"ENGINEER";position:absolute;left:3px;top:0;color:var(--mag
 .term .o{color:var(--body)}
 .term .k{color:var(--cyan)}
 .term .cur{display:inline-block;width:8px;height:15px;background:var(--cyan);vertical-align:-2px;box-shadow:0 0 8px var(--cyan)}
-.blink{animation:blink 1.1s steps(1) infinite}
+.blink{animation:blink 1.1s steps(1) 4} /* 4 blinks (4.4s), then the cursor stays visible */
 @keyframes blink{50%{opacity:0}}
 /* typing terminal: untyped text stays in the layout (hidden), so the box never changes size */
 .treplay{margin:-4px -6px -4px auto;display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 10px;border:1px solid rgba(0,240,255,.35);background:rgba(0,240,255,.05);color:var(--cyan);font-family:var(--mono);font-size:11px;letter-spacing:.08em;transition:background .2s,border-color .2s,color .2s}
@@ -562,7 +562,7 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
   <a href="#writing" data-spy><i>05</i>WRITING</a>
   <a href="#links" data-spy><i>06</i>LINKS</a>
  </nav>
- <button class="cmd" id="cmd-btn" type="button" aria-label="Open command palette" aria-haspopup="dialog" aria-controls="palette" aria-keyshortcuts="Control+K Meta+K /"><span aria-hidden="true">&gt;_</span><span class="cmd-lbl" aria-hidden="true">command</span><kbd aria-hidden="true">Ctrl K</kbd><span class="cur blink" aria-hidden="true"></span></button>
+ <button class="cmd" id="cmd-btn" type="button" aria-label="Open command palette" aria-haspopup="dialog" aria-controls="palette" aria-keyshortcuts="Control+K Meta+K"><span aria-hidden="true">&gt;_</span><span class="cmd-lbl" aria-hidden="true">command</span><kbd aria-hidden="true">Ctrl K</kbd><span class="cur blink" aria-hidden="true"></span></button>
  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">MENU</span></button>
  <nav class="mnav" id="mnav" aria-label="Sections (mobile)" hidden>
   <a class="on" aria-current="location" href="#home" data-spy><i>00</i>HOME</a>
@@ -937,6 +937,15 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
     el.scrollIntoView({ block: 'start' }); /* smooth only via the CSS scroll-behavior (no-preference) */
     setActive(id);
   }
+  /* after a palette jump, move keyboard focus to the section heading (focusable, but not in the Tab order) */
+  function focusHeading(id) {
+    var el = document.getElementById(id);
+    var h = el && document.getElementById(el.getAttribute('aria-labelledby') || '');
+    var target = h || el;
+    if (!target) return;
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  }
 
   /* ---- command palette ---- */
   var pal = document.getElementById('palette');
@@ -952,13 +961,14 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
   if (kbd && isMac) kbd.textContent = '⌘K';
 
   function sec(id, label, num, kw) {
-    return { type: 'sec', glyph: '#', label: 'Go to ' + label, hint: 'SECTION ' + num, kw: kw, run: function () { goTo(id); } };
+    return { type: 'sec', glyph: '#', label: 'Go to ' + label, hint: 'SECTION ' + num, kw: kw, nav: true, run: function () { goTo(id); focusHeading(id); } };
   }
   function proj(n, label, kw) {
-    return { type: 'proj', glyph: '◆', label: 'Select MISSION_0' + n + ' · ' + label, hint: 'PROJECT', kw: kw, run: function () {
+    return { type: 'proj', glyph: '◆', label: 'Select MISSION_0' + n + ' · ' + label, hint: 'PROJECT', kw: kw, nav: true, run: function () {
       var tab = document.getElementById('tab-m' + n);
       if (tab) selectTab(tab, false);
       goTo('projects');
+      if (tab) tab.focus({ preventScroll: true });
     } };
   }
   function ext(label, url, kw) {
@@ -1053,18 +1063,20 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
     cmdBtn.classList.add('is-open');
     palInput.focus();
   }
-  function closePalette() {
+  /* keepFocus: the command that follows moves focus itself, so do not send it back to the opener */
+  function closePalette(keepFocus) {
     if (!isPalOpen()) return;
     if (typeof pal.close === 'function') pal.close(); else pal.removeAttribute('open');
     root.classList.remove('pal-lock');
     cmdBtn.classList.remove('is-open');
     var back = opener && document.contains(opener) ? opener : null;
     opener = null;
+    if (keepFocus === true) return;
     if (back && typeof back.focus === 'function') back.focus({ preventScroll: true });
   }
   function runCommand(c) {
     if (!c) return;
-    closePalette();
+    closePalette(!!c.nav);
     c.run();
   }
 
@@ -1112,14 +1124,6 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
     if (e.defaultPrevented) return;
     var k = e.key;
     if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (k === 'k' || k === 'K')) {
-      e.preventDefault();
-      openPalette(null);
-      return;
-    }
-    if (k === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !isPalOpen()) {
-      var t = e.target;
-      var tag = t && t.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
       e.preventDefault();
       openPalette(null);
     }
