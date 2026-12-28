@@ -195,7 +195,7 @@ h1 .l2:after{content:"ENGINEER";position:absolute;left:3px;top:0;color:var(--mag
 .ed{--e-bg:#1e1e1e;--e-tab:#252526;--e-line:#3c3c3c;width:100%;min-width:0;background:var(--e-bg);border:1px solid var(--e-line);clip-path:var(--cut-s);font-family:var(--mono);font-size:13px;color:#d4d4d4}
 .ed-tabs{display:flex;align-items:stretch;justify-content:space-between;gap:10px;background:var(--e-tab);border-bottom:1px solid var(--e-line);font-size:12px;color:#969696;min-width:0}
 .ed-tab{display:flex;align-items:center;gap:8px;padding:7px 14px;background:var(--e-bg);color:#fff;border-top:1px solid var(--cyan);border-right:1px solid var(--e-line);white-space:nowrap}
-.ed-tab .x{font-style:normal;font-size:10.5px;font-weight:700}
+.ed-tab .x,.ed-fname .x{font-style:normal;font-size:10.5px;font-weight:700}
 .x.ts{color:#3178c6}.x.sh{color:#89e051}.x.json{color:#cbcb41}.x.yml{color:#cb171e}
 /* interactive (tabbed) code blocks */
 .ed-x{position:relative}
@@ -217,8 +217,13 @@ button.ed-tab:focus-visible{outline-offset:-4px}
 .ed-copy.done .ok{display:block}.ed-copy.done .cp{display:none}
 .ed-copy.fail{color:var(--mag)}
 .ed-x .ed-code[hidden]{display:none}
-html:not(.js) .ed-x .ed-code[hidden]{display:block;border-top:1px dashed var(--e-line)}
+html:not(.js) .ed-x .ed-code[hidden]{display:block}
 html:not(.js) .ed-copy{display:none}
+/* without JS the tabs do nothing: hide the tab bar and label every sample (labels are in <noscript>) */
+html:not(.js) .ed-x .ed-tabs{display:none}
+html:not(.js) .ed-foot > span[aria-hidden]{visibility:hidden}
+.ed-fname{display:flex;align-items:center;gap:8px;padding:7px 14px;background:var(--e-tab);border-bottom:1px solid var(--e-line);color:#fff;font-size:12px}
+.ed-code + noscript .ed-fname{border-top:1px solid var(--e-line)}
 .ed-x .ed-code:focus-visible{outline-offset:-3px}
 .ed-toast{position:absolute;right:10px;top:46px;z-index:2;padding:4px 9px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#02121a;background:var(--lime);clip-path:var(--cut-s);box-shadow:0 0 14px rgba(125,255,106,.5);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s,transform .25s var(--ease)}
 .ed-toast.fail{background:var(--mag);color:#fff}
@@ -455,6 +460,8 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
 .js [data-reveal].done{transition-delay:0ms}
 .js .panel[data-reveal].done{transition:border-color .25s,background .25s,translate .3s var(--ease),transform .35s var(--ease)}
 .js .panel.tilt[data-reveal].done.tilting{transition:border-color .25s,background .25s,translate .3s var(--ease),transform .08s linear}
+/* focus reached a block that is not shown yet: show it at once (no transition, no delay); JS removes .now right after */
+.js [data-reveal].now{transition:none!important}
 
 /* ---------- stronger motion (all finite; switched off by reduced motion) ---------- */
 @keyframes glitch{
@@ -786,6 +793,7 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
 <button class="ed-tab" type="button" role="tab" id="pf-t2" aria-controls="pf-p2" aria-selected="false" tabindex="-1" data-lang="JSON"><i class="x json" aria-hidden="true">{}</i>certs.json</button>
 <button class="ed-tab" type="button" role="tab" id="pf-t3" aria-controls="pf-p3" aria-selected="false" tabindex="-1" data-lang="YAML"><i class="x yml" aria-hidden="true">YML</i>skills.yml</button>
 </div><button class="ed-copy" type="button" aria-label="Copy profile.ts code"><svg class="ic cp" aria-hidden="true"><use href="#copy"/></svg><svg class="ic ok" aria-hidden="true"><use href="#check"/></svg><span>COPY</span></button></div>
+<noscript><div class="ed-fname"><i class="x ts" aria-hidden="true">TS</i>profile.ts</div></noscript>
 <div class="ed-code" role="tabpanel" id="pf-p1" aria-labelledby="pf-t1" tabindex="0">
 <div class="cl"><span class="kw">export const</span> <span class="vr">profile</span> = {</div>
 <div class="cl">  <span class="vr">role</span>: <span class="str">"Senior Software Engineer"</span>,</div>
@@ -793,6 +801,7 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
 <div class="cl">  <span class="vr">dsa</span>: <a class="str" href="https://synchz.github.io/leetcode/" target="_blank" rel="noopener">"synchz.github.io/leetcode"</a>,</div>
 <div class="cl">};</div>
 </div>
+<noscript><div class="ed-fname"><i class="x json" aria-hidden="true">{}</i>certs.json</div></noscript>
 <div class="ed-code" role="tabpanel" id="pf-p2" aria-labelledby="pf-t2" tabindex="0" hidden>
 <div class="cl">{</div>
 <div class="cl">  <span class="vr">"issuer"</span>: <span class="str">"Anthropic (via Credly)"</span>,</div>
@@ -804,6 +813,7 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
 <div class="cl">  ]</div>
 <div class="cl">}</div>
 </div>
+<noscript><div class="ed-fname"><i class="x yml" aria-hidden="true">YML</i>skills.yml</div></noscript>
 <div class="ed-code" role="tabpanel" id="pf-p3" aria-labelledby="pf-t3" tabindex="0" hidden>
 <div class="cl"><span class="com"># focus areas and skills</span></div>
 <div class="cl"><span class="ty">mobile</span>: [<span class="str">Kotlin</span>, <span class="str">Java</span>, <span class="str">Swift</span>, <span class="str">Flutter</span>, <span class="str">React Native</span>]</div>
@@ -885,14 +895,17 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
 <button class="ed-tab" type="button" role="tab" id="a1-t2" aria-controls="a1-p2" aria-selected="false" tabindex="-1" data-lang="bash"><i class="x sh" aria-hidden="true">$_</i>SSH</button>
 <button class="ed-tab" type="button" role="tab" id="a1-t3" aria-controls="a1-p3" aria-selected="false" tabindex="-1" data-lang="bash"><i class="x sh" aria-hidden="true">$_</i>GitHub CLI</button>
 </div><button class="ed-copy" type="button" aria-label="Copy HTTPS command"><svg class="ic cp" aria-hidden="true"><use href="#copy"/></svg><svg class="ic ok" aria-hidden="true"><use href="#check"/></svg><span>COPY</span></button></div>
+<noscript><div class="ed-fname"><i class="x sh" aria-hidden="true">$_</i>HTTPS</div></noscript>
 <div class="ed-code" role="tabpanel" id="a1-p1" aria-labelledby="a1-t1" tabindex="0">
 <div class="cl"><span class="com"># clone the repository</span></div>
 <div class="cl"><span class="fn">git</span> clone <span class="str">https://github.com/synchz/agent-toolkit-for-android</span></div>
 </div>
+<noscript><div class="ed-fname"><i class="x sh" aria-hidden="true">$_</i>SSH</div></noscript>
 <div class="ed-code" role="tabpanel" id="a1-p2" aria-labelledby="a1-t2" tabindex="0" hidden>
 <div class="cl"><span class="com"># clone over SSH</span></div>
 <div class="cl"><span class="fn">git</span> clone <span class="str">git@github.com:synchz/agent-toolkit-for-android.git</span></div>
 </div>
+<noscript><div class="ed-fname"><i class="x sh" aria-hidden="true">$_</i>GitHub CLI</div></noscript>
 <div class="ed-code" role="tabpanel" id="a1-p3" aria-labelledby="a1-t3" tabindex="0" hidden>
 <div class="cl"><span class="com"># clone with the GitHub CLI</span></div>
 <div class="cl"><span class="fn">gh</span> repo clone <span class="str">synchz/agent-toolkit-for-android</span></div>
@@ -923,14 +936,17 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
 <button class="ed-tab" type="button" role="tab" id="a2-t2" aria-controls="a2-p2" aria-selected="false" tabindex="-1" data-lang="bash"><i class="x sh" aria-hidden="true">$_</i>SSH</button>
 <button class="ed-tab" type="button" role="tab" id="a2-t3" aria-controls="a2-p3" aria-selected="false" tabindex="-1" data-lang="bash"><i class="x sh" aria-hidden="true">$_</i>GitHub CLI</button>
 </div><button class="ed-copy" type="button" aria-label="Copy HTTPS command"><svg class="ic cp" aria-hidden="true"><use href="#copy"/></svg><svg class="ic ok" aria-hidden="true"><use href="#check"/></svg><span>COPY</span></button></div>
+<noscript><div class="ed-fname"><i class="x sh" aria-hidden="true">$_</i>HTTPS</div></noscript>
 <div class="ed-code" role="tabpanel" id="a2-p1" aria-labelledby="a2-t1" tabindex="0">
 <div class="cl"><span class="com"># clone the repository</span></div>
 <div class="cl"><span class="fn">git</span> clone <span class="str">https://github.com/synchz/agentic-ai-engineering-lab</span></div>
 </div>
+<noscript><div class="ed-fname"><i class="x sh" aria-hidden="true">$_</i>SSH</div></noscript>
 <div class="ed-code" role="tabpanel" id="a2-p2" aria-labelledby="a2-t2" tabindex="0" hidden>
 <div class="cl"><span class="com"># clone over SSH</span></div>
 <div class="cl"><span class="fn">git</span> clone <span class="str">git@github.com:synchz/agentic-ai-engineering-lab.git</span></div>
 </div>
+<noscript><div class="ed-fname"><i class="x sh" aria-hidden="true">$_</i>GitHub CLI</div></noscript>
 <div class="ed-code" role="tabpanel" id="a2-p3" aria-labelledby="a2-t3" tabindex="0" hidden>
 <div class="cl"><span class="com"># clone with the GitHub CLI</span></div>
 <div class="cl"><span class="fn">gh</span> repo clone <span class="str">synchz/agentic-ai-engineering-lab</span></div>
@@ -1146,12 +1162,36 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
     var counts = el.querySelectorAll('[data-count]');
     if (counts.length) countUp(counts);
   }
-  /* anything that receives focus (keyboard, palette, menu) is shown at once */
+  /* Anything that receives focus (keyboard, palette, menu) is shown at once. Every reveal block around it that has not
+     finished appearing skips its transition and delay (.now), and the entrance animations that hide or move content
+     (heading glitch, row and line cascades, project switch, menu drop-in) are finished on the focused element, on its
+     ancestors and inside it. Everything else keeps its normal motion. */
+  var ENTRANCE = ['glitch', 'rowin', 'linein', 'mswap', 'mlink', 'drop'];
+  function finishEntrance(list) {
+    list.forEach(function (a) {
+      if (a.animationName && ENTRANCE.indexOf(a.animationName) !== -1 && a.playState !== 'finished') a.finish();
+    });
+  }
   function revealNow(node) {
-    var el = node && node.closest ? node.closest('[data-reveal]') : null;
+    if (!node || !node.closest) return;
+    var shown = [];
+    var el = node.closest('[data-reveal]');
     while (el) {
-      reveal(el);
+      if (!el.classList.contains('done')) {
+        el.classList.add('now');
+        reveal(el);
+        el.classList.add('done');
+        shown.push(el);
+      }
       el = el.parentElement ? el.parentElement.closest('[data-reveal]') : null;
+    }
+    if (shown.length) {
+      void shown[0].offsetWidth; /* apply the final state while transitions are off */
+      shown.forEach(function (s) { s.classList.remove('now'); });
+    }
+    if (typeof node.getAnimations === 'function') {
+      finishEntrance(node.getAnimations({ subtree: true }));
+      for (var a = node.parentElement; a; a = a.parentElement) finishEntrance(a.getAnimations());
     }
   }
   function showAll() { revealEls.forEach(reveal); }
@@ -1331,13 +1371,23 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
     var lang = blk.querySelector('.ed-lang');
     var noun = blk.getAttribute('data-noun') || 'code';
     var uiTimer = null, msgTimer = null;
+    /* id of the latest copy request; a tab change or a newer copy makes older results stale */
+    var copySeq = 0;
     function current() { return ctabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || ctabs[0]; }
     function clearUi() {
       clearTimeout(uiTimer);
       copyBtn.classList.remove('done', 'fail');
       toast.classList.remove('on', 'fail');
     }
+    /* drop the feedback of any earlier copy: pending results, the button state, the toast and the status message */
+    function invalidate() {
+      copySeq++;
+      clearTimeout(msgTimer);
+      status.textContent = '';
+      clearUi();
+    }
     function select(tab, focus) {
+      var changed = tab !== current();
       ctabs.forEach(function (t) {
         var on = t === tab;
         var panel = document.getElementById(t.getAttribute('aria-controls'));
@@ -1355,7 +1405,7 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
       });
       copyBtn.setAttribute('aria-label', 'Copy ' + ownText(tab) + ' ' + noun);
       if (lang) lang.textContent = tab.getAttribute('data-lang') || '';
-      clearUi();
+      if (changed) invalidate(); else clearUi();
       if (focus) tab.focus();
     }
     ctabs.forEach(function (tab, i) {
@@ -1369,11 +1419,15 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
         if (next) { e.preventDefault(); select(next, true); }
       });
     });
-    function announce(ok, name) {
+    /* show the result of copy request `id` (started on `tab`), unless the tab changed or a newer copy started since */
+    function announce(id, tab, ok) {
+      if (id !== copySeq || current() !== tab) return;
+      var name = ownText(tab);
       clearTimeout(msgTimer);
       status.textContent = '';
       /* a short gap so the same message is announced again on a repeat copy */
       msgTimer = setTimeout(function () {
+        if (id !== copySeq) return;
         status.textContent = ok ? 'Copied ' + name + ' ' + noun + ' to the clipboard' : 'Copy failed. Select the code and copy it manually.';
       }, 60);
       clearUi();
@@ -1387,10 +1441,11 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
       var tab = current();
       var panel = document.getElementById(tab.getAttribute('aria-controls'));
       var text = Array.prototype.map.call(panel.querySelectorAll('.cl'), function (l) { return l.textContent.replace(/\s+$/, ''); }).join('\n');
-      var name = ownText(tab);
+      invalidate();
+      var id = copySeq;
       var p;
       try { p = copyText(text); } catch (err) { p = Promise.reject(err); }
-      p.then(function () { announce(true, name); }, function () { announce(false, name); });
+      p.then(function () { announce(id, tab, true); }, function () { announce(id, tab, false); });
     });
     select(current(), false);
   });
