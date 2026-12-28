@@ -858,7 +858,14 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
   menuBtn.addEventListener('click', function () { if (isOpen()) closeMenu(false); else openMenu(); });
   menu.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]');
-    if (a) closeMenu(false);
+    if (!a) return;
+    closeMenu(false);
+    /* the link is hidden now: jump like a palette section command so focus lands on the heading, not on body */
+    var id = a.getAttribute('href').slice(1);
+    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || ids.indexOf(id) === -1) return;
+    e.preventDefault();
+    goTo(id);
+    focusHeading(id);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && isOpen()) { closeMenu(true); }
@@ -1052,6 +1059,12 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
     setActiveOpt(0);
   }
   function isPalOpen() { return pal.hasAttribute('open'); }
+  /* true when el is in the document, not hidden and rendered (so focus can really land on it) */
+  function canFocus(el) {
+    if (!el || !document.contains(el) || typeof el.focus !== 'function' || el.closest('[hidden]')) return false;
+    if (typeof el.checkVisibility === 'function') return el.checkVisibility({ visibilityProperty: true });
+    return el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+  }
   function openPalette(from) {
     if (isPalOpen()) { palInput.focus(); palInput.select(); return; }
     opener = from || (document.activeElement !== document.body ? document.activeElement : null);
@@ -1069,10 +1082,12 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
     if (typeof pal.close === 'function') pal.close(); else pal.removeAttribute('open');
     root.classList.remove('pal-lock');
     cmdBtn.classList.remove('is-open');
-    var back = opener && document.contains(opener) ? opener : null;
+    var back = opener;
     opener = null;
-    if (keepFocus === true) return;
-    if (back && typeof back.focus === 'function') back.focus({ preventScroll: true });
+    if (keepFocus === true || !back) return;
+    /* an opener inside the now closed mobile menu (or otherwise gone) falls back to a visible header button */
+    if (!canFocus(back)) back = canFocus(menuBtn) ? menuBtn : canFocus(cmdBtn) ? cmdBtn : null;
+    if (back) back.focus({ preventScroll: true });
   }
   function runCommand(c) {
     if (!c) return;
