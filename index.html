@@ -53,6 +53,9 @@ svg{display:block}
 /* ---------- top HUD bar ---------- */
 .hud{height:var(--hud-h);display:flex;align-items:center;gap:28px;padding:0 56px 0 48px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(10,12,24,.96),rgba(5,6,13,.9));position:sticky;top:0;z-index:40;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .hud:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan) 20%,var(--mag) 80%,transparent);box-shadow:0 0 12px var(--cyan)}
+/* scroll progress (follows the reader's own scrolling) */
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--yel),var(--mag));box-shadow:0 0 10px var(--mag);transform-origin:0 50%;transform:scaleX(0);pointer-events:none;z-index:1}
+html:not(.js) .prog{display:none}
 .logo{display:flex;align-items:center;gap:12px;padding:4px;margin:-4px;min-width:0}
 .logo .mark{width:44px;height:44px;clip-path:var(--cut-s);background:linear-gradient(135deg,var(--cyan),var(--mag));display:grid;place-items:center;flex:none;transition:filter .25s}
 .logo .mark span{width:40px;height:40px;clip-path:var(--cut-s);background:var(--bg);display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:15px;color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
@@ -103,7 +106,7 @@ html:not(.js) .cmd{display:none}
 .idx .nm{position:absolute;right:100%;top:50%;margin-right:4px;padding:3px 7px;white-space:nowrap;background:rgba(5,6,13,.92);border:1px solid var(--line);color:var(--ink);letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:translate(6px,-50%);pointer-events:none;transition:opacity .2s,transform .25s var(--ease)}
 .idx a:hover .nm,.idx a:focus-visible .nm{opacity:1;transform:translate(0,-50%)}
 
-.wrap{padding:0 64px 0 48px}
+.wrap{padding:0 64px 0 48px;overflow-x:clip} /* motion (slides, tilt, glitch shifts) never widens the page */
 main{display:block}
 .sec,#home{scroll-margin-top:calc(var(--hud-h) + 20px)}
 
@@ -183,6 +186,7 @@ h1 .l2:after{content:"ENGINEER";position:absolute;left:3px;top:0;color:var(--mag
 .t{padding:30px 26px 22px;border-right:1px dashed rgba(0,240,255,.2);display:flex;flex-direction:column;gap:6px;justify-content:center}
 .t b{font-family:var(--disp);font-size:44px;font-weight:800;line-height:1;color:var(--ink);text-shadow:0 0 16px rgba(0,240,255,.55)}
 .t:nth-child(2) b{text-shadow:0 0 16px rgba(255,43,214,.6)}
+.t b span{font:inherit;color:inherit;letter-spacing:inherit;line-height:inherit}
 .t span{font-family:var(--mono);font-size:12.5px;color:var(--muted);line-height:1.4}
 .t .lbl{color:var(--cyan);font-size:11px;letter-spacing:.14em}
 .tcode{padding:22px 24px;display:flex;align-items:center;min-width:0}
@@ -191,13 +195,49 @@ h1 .l2:after{content:"ENGINEER";position:absolute;left:3px;top:0;color:var(--mag
 .ed{--e-bg:#1e1e1e;--e-tab:#252526;--e-line:#3c3c3c;width:100%;min-width:0;background:var(--e-bg);border:1px solid var(--e-line);clip-path:var(--cut-s);font-family:var(--mono);font-size:13px;color:#d4d4d4}
 .ed-tabs{display:flex;align-items:stretch;justify-content:space-between;gap:10px;background:var(--e-tab);border-bottom:1px solid var(--e-line);font-size:12px;color:#969696;min-width:0}
 .ed-tab{display:flex;align-items:center;gap:8px;padding:7px 14px;background:var(--e-bg);color:#fff;border-top:1px solid var(--cyan);border-right:1px solid var(--e-line);white-space:nowrap}
-.ed-tab .x{font-style:normal;font-size:10.5px;font-weight:700}
-.x.ts{color:#3178c6}.x.sh{color:#89e051}
+.ed-tab .x,.ed-fname .x{font-style:normal;font-size:10.5px;font-weight:700}
+.x.ts{color:#3178c6}.x.sh{color:#89e051}.x.json{color:#cbcb41}.x.yml{color:#cb171e}
+/* interactive (tabbed) code blocks */
+.ed-x{position:relative}
+.ed-x .ed-tabs{gap:0}
+.ed-tl{display:flex;min-width:0;overflow-x:auto;scrollbar-width:none}
+.ed-tl::-webkit-scrollbar{display:none}
+button.ed-tab{border:0;border-right:1px solid var(--e-line);border-top:1px solid transparent;background:transparent;color:#969696;font-family:var(--mono);font-size:12px;min-height:36px;position:relative;transition:background .25s,color .25s,border-color .25s}
+button.ed-tab:hover{color:#fff;background:rgba(255,255,255,.04)}
+button.ed-tab[aria-selected="true"]{background:var(--e-bg);color:#fff;border-top-color:var(--cyan)}
+button.ed-tab[aria-selected="true"]:after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--cyan);box-shadow:0 0 8px var(--cyan);transform-origin:0 50%;animation:tabline .35s var(--ease)}
+@keyframes tabline{from{transform:scaleX(0)}to{transform:none}}
+button.ed-tab:focus-visible{outline-offset:-4px}
+.ed-copy{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border:0;border-left:1px solid var(--e-line);background:transparent;color:#c8c8c8;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;transition:color .2s,background .2s}
+.ed-copy:hover{color:var(--cyan);background:rgba(0,240,255,.07)}
+.ed-copy:focus-visible{outline-offset:-4px}
+.ed-copy .ic{width:15px;height:15px}
+.ed-copy .ok{display:none}
+.ed-copy.done{color:var(--lime)}
+.ed-copy.done .ok{display:block}.ed-copy.done .cp{display:none}
+.ed-copy.fail{color:var(--mag)}
+.ed-x .ed-code[hidden]{display:none}
+html:not(.js) .ed-x .ed-code[hidden]{display:block}
+html:not(.js) .ed-copy{display:none}
+/* without JS the tabs do nothing: hide the tab bar and label every sample (labels are in <noscript>) */
+html:not(.js) .ed-x .ed-tabs{display:none}
+html:not(.js) .ed-foot > span[aria-hidden]{visibility:hidden}
+.ed-fname{display:flex;align-items:center;gap:8px;padding:7px 14px;background:var(--e-tab);border-bottom:1px solid var(--e-line);color:#fff;font-size:12px}
+.ed-code + noscript .ed-fname{border-top:1px solid var(--e-line)}
+.ed-x .ed-code:focus-visible{outline-offset:-3px}
+.ed-toast{position:absolute;right:10px;top:46px;z-index:2;padding:4px 9px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#02121a;background:var(--lime);clip-path:var(--cut-s);box-shadow:0 0 14px rgba(125,255,106,.5);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s,transform .25s var(--ease)}
+.ed-toast.fail{background:var(--mag);color:#fff}
+.ed-toast.on{opacity:1;transform:none}
+.ed-foot{display:flex;justify-content:space-between;gap:10px;padding:3px 12px;border-top:1px solid var(--e-line);background:var(--e-tab);font-size:10.5px;letter-spacing:.08em;color:#858585}
+.ed-foot b{color:var(--cyan);font-weight:500}
+/* code lines stream in when a tab is shown */
+.ed-code.swap .cl{animation:linein .42s var(--ease) both;animation-delay:calc(var(--li,0) * 45ms)}
+@keyframes linein{from{opacity:0;transform:translateX(-10px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
 .ed-path{display:flex;align-items:center;padding:0 14px;font-size:11.5px;color:#858585;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
 .ed-path a{color:#9cdcfe;transition:color .2s}
 .ed-path a:hover{color:var(--cyan)}
 .ed-code{counter-reset:ln;padding:12px 14px 14px 0;line-height:1.75}
-.cl{position:relative;padding-left:3.4em;white-space:pre-wrap;overflow-wrap:anywhere}
+.cl{--gut:3.4em;position:relative;padding-left:calc(var(--gut) + 2ch);text-indent:-2ch;white-space:pre-wrap;overflow-wrap:anywhere} /* wrapped lines hang under the code, not the gutter */
 .cl:before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:2.4em;text-align:right;color:#5a5a5a;user-select:none}
 .kw{color:#569cd6}.str{color:#ce9178}.fn{color:#dcdcaa}.ty{color:#4ec9b0}.com{color:#6a9955}.vr{color:#9cdcfe}.pk{color:#c586c0}
 a.str{text-decoration:underline;text-decoration-color:rgba(206,145,120,.45);text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
@@ -216,13 +256,24 @@ a.str:hover{color:#f0b59c;text-decoration-color:currentColor}
 .sec-link:hover{color:var(--ink)}
 .sec-link:hover .ic{transform:translateX(4px)}
 
-.panel{position:relative;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);clip-path:var(--cut);transition:border-color .25s,background .25s,translate .3s var(--ease)}
+.panel{position:relative;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);clip-path:var(--cut);transition:border-color .25s,background .25s,translate .3s var(--ease),transform .35s var(--ease),box-shadow .3s}
+/* fx layer (added by JS): pointer spotlight + one scan sweep when the panel appears */
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fx:before{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(0,240,255,.13),transparent 65%);opacity:0;transition:opacity .3s}
+.panel:hover > .fx:before{opacity:1}
+.fx:after{content:"";position:absolute;left:0;right:0;top:-45%;height:45%;background:linear-gradient(180deg,transparent,rgba(0,240,255,.07) 70%,rgba(0,240,255,.32) 98%,transparent);opacity:0}
+.in > .fx:after,.mdetail.show > .fx:after,.missions.in .mdetail:not([hidden]) > .fx:after{animation:sweep 1.1s var(--ease) 1 .1s}
+@keyframes sweep{0%{opacity:1;transform:none}100%{opacity:1;transform:translateY(330%)}}
+/* 3D tilt for cards (only fine pointers with motion allowed; set by JS) */
+.tilt{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.tilt.tilting{transition:border-color .25s,background .25s,translate .3s var(--ease),transform .08s linear}
 .panel:before,.panel:after{content:"";position:absolute;width:16px;height:16px;pointer-events:none;transition:width .3s var(--ease),height .3s var(--ease)}
 .panel:before{left:0;top:0;border-left:2px solid var(--cyan);border-top:2px solid var(--cyan)}
 .panel:after{right:0;bottom:0;border-right:2px solid var(--mag);border-bottom:2px solid var(--mag)}
 .panel:hover{border-color:rgba(0,240,255,.45)}
 .panel:hover:before,.panel:hover:after{width:28px;height:28px}
-a.panel:hover{translate:0 -4px;background:linear-gradient(160deg,#141a36,var(--panel))}
+a.panel:hover{translate:0 -6px;background:linear-gradient(160deg,#141a36,var(--panel))}
+.panel:hover{border-color:rgba(0,240,255,.6)}
 
 /* about: dossier + transmission log */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -291,8 +342,6 @@ a.panel:hover{translate:0 -4px;background:linear-gradient(160deg,#141a36,var(--p
 .mdetails{display:flex;flex-direction:column;gap:20px;min-width:0}
 .mdetail{padding:0;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
 .mdetail[hidden]{display:none}
-.mdetail.show{animation:mfade .4s var(--ease)}
-@keyframes mfade{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 .mdetail .pbar{padding:10px 22px}
 .mdetail .pbar b{letter-spacing:.12em}
 .m2 .pbar b{color:var(--mag)}
@@ -357,8 +406,8 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
 .pal:not([open]){display:none}
 .pal[open]{display:flex;justify-content:center;align-items:flex-start}
 .pal::backdrop{background:rgba(3,4,10,.76);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.pal-frame{width:min(640px,100%);max-height:100%;display:flex;filter:drop-shadow(0 0 22px rgba(0,240,255,.22)) drop-shadow(8px 8px 0 rgba(255,43,214,.28));animation:palin .22s var(--ease)}
-@keyframes palin{from{opacity:0;transform:translateY(-10px) scale(.985)}to{opacity:1;transform:none}}
+.pal-frame{width:min(640px,100%);max-height:100%;display:flex;filter:drop-shadow(0 0 22px rgba(0,240,255,.22)) drop-shadow(8px 8px 0 rgba(255,43,214,.28));animation:palin .32s var(--ease)}
+@keyframes palin{0%{opacity:0;transform:translateY(-16px) scale(.97)}60%{opacity:1}100%{transform:none}}
 .pal-box{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;max-height:100%;background:linear-gradient(160deg,var(--panel2),var(--panel) 70%);border:1px solid rgba(0,240,255,.5);clip-path:var(--cut)}
 .pal-box:before,.pal-box:after{content:"";position:absolute;width:22px;height:22px;pointer-events:none;z-index:1}
 .pal-box:before{left:0;top:0;border-left:2px solid var(--cyan);border-top:2px solid var(--cyan)}
@@ -393,9 +442,101 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
 .pal-foot kbd{font-family:var(--mono);font-size:10.5px;padding:1px 5px;margin-right:4px;border:1px solid rgba(185,195,220,.3);color:var(--body)}
 @media (hover:none) and (pointer:coarse){.pal-keys{display:none}}
 
-/* ---------- scroll reveal (only when JS runs) ---------- */
-.js [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
-.js [data-reveal].in{opacity:1;transform:none}
+.panel > :not(.fx){position:relative;z-index:1}
+
+/* ---------- scroll reveal (only when JS runs) ----------
+   Uses the individual translate/scale properties so `transform` stays free for hover tilt. */
+.js [data-reveal]{opacity:0;translate:0 44px;scale:.97;filter:blur(6px);transition:opacity .75s var(--ease),translate .85s var(--ease),scale .85s var(--ease),filter .7s var(--ease);transition-delay:var(--d,0ms)}
+/* sideways entries only where the page gutter is wider than the offset (nothing ever starts off-screen) */
+@media (min-width:1101px){
+ .js [data-reveal="left"]{translate:-32px 0}
+ .js [data-reveal="right"]{translate:32px 0}
+}
+.js [data-reveal="zoom"]{translate:0 18px;scale:.9}
+.js [data-reveal].in{opacity:1;translate:none;scale:none;filter:none}
+/* a.panel lifts on hover; keep that after it has been revealed */
+.js a.panel[data-reveal].in:hover{translate:0 -6px}
+/* once shown, hand transitions back to the element's own hover rules */
+.js [data-reveal].done{transition-delay:0ms}
+.js .panel[data-reveal].done{transition:border-color .25s,background .25s,translate .3s var(--ease),transform .35s var(--ease)}
+.js .panel.tilt[data-reveal].done.tilting{transition:border-color .25s,background .25s,translate .3s var(--ease),transform .08s linear}
+/* focus reached a block that is not shown yet: show it at once (no transition, no delay); JS removes .now right after */
+.js [data-reveal].now{transition:none!important}
+
+/* ---------- stronger motion (all finite; switched off by reduced motion) ---------- */
+@keyframes glitch{
+ 0%{clip-path:inset(0 0 0 0);transform:none}
+ 8%{clip-path:inset(12% 0 58% 0);transform:translateX(-7px);text-shadow:3px 0 var(--mag),-3px 0 var(--cyan)}
+ 16%{clip-path:inset(62% 0 8% 0);transform:translateX(6px)}
+ 24%{clip-path:inset(34% 0 38% 0);transform:translateX(-4px);text-shadow:-3px 0 var(--mag),3px 0 var(--cyan)}
+ 32%{clip-path:inset(0 0 0 0);transform:translateX(2px)}
+ 40%{clip-path:inset(0 0 0 0);transform:none;text-shadow:2px 0 rgba(255,43,214,.7),-2px 0 rgba(0,240,255,.7)}
+ 100%{clip-path:inset(0 0 0 0);transform:none}
+}
+.js h1.boot .l1,.js h1.boot .l2{animation:glitch .9s steps(1,end) 1 both}
+.js h1.boot .l1:nth-child(1){animation-delay:.35s}
+.js h1.boot .l1:nth-child(2){animation-delay:.5s}
+.js h1.boot .l2{animation-delay:.65s}
+.sec-head.in h2{animation:glitch .75s steps(1,end) 1 .25s}
+.sec-head.in .rule{transform-origin:0 50%;animation:rulein 1s var(--ease) 1 both .2s}
+@keyframes rulein{from{transform:scaleX(0)}to{transform:none}}
+/* active section "lock-on" (scroll spy) */
+.sec-head.lock .num{animation:lockon .7s var(--ease) 1}
+@keyframes lockon{0%{-webkit-text-stroke-color:var(--yel);text-shadow:0 0 18px var(--yel);transform:scale(1.25)}60%{-webkit-text-stroke-color:var(--cyan);transform:scale(.96)}100%{transform:none}}
+.sh .num{display:inline-block}
+.hud:after{transform-origin:50% 50%;animation:hudline 1.1s var(--ease) 1 both}
+@keyframes hudline{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
+/* nav hover flicker */
+.nav a:hover,.mnav a:hover,.chip:hover{animation:jit .32s steps(2,end) 1}
+@keyframes jit{0%{text-shadow:2px 0 var(--mag),-2px 0 var(--cyan)}50%{text-shadow:-2px 0 var(--mag),2px 0 var(--cyan)}100%{text-shadow:none}}
+/* button shine sweep */
+.btn{overflow:hidden}
+.btn:after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-22deg);transition:left .65s var(--ease);pointer-events:none}
+.btn:hover:after,.btn:focus-visible:after{left:130%}
+.btn.primary:hover{box-shadow:9px 9px 0 rgba(255,43,214,.9),0 0 40px rgba(0,240,255,.6)}
+.vbtn,.chip{position:relative;overflow:hidden}
+/* portrait: one scan pass on load, parallax + tilt driven by JS */
+.frame{translate:0 calc(var(--par,0) * 1px);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s var(--ease)}
+.portrait.tilting .frame{transition:transform .08s linear}
+.hudtag.a{translate:0 calc(var(--par,0) * -.7px)}
+.hudtag.b{translate:0 calc(var(--par,0) * .5px)}
+.frame .inner:before{content:"";position:absolute;left:0;right:0;top:-30%;height:30%;z-index:1;background:linear-gradient(180deg,transparent,rgba(0,240,255,.12) 75%,rgba(0,240,255,.55) 98%,transparent);opacity:0;pointer-events:none}
+.js .portrait.in .frame .inner:before{animation:sweep 1.6s var(--ease) 1 .5s}
+/* circuit nodes power up one after another */
+.mdetail.show .node .d,.missions.in .mdetail:not([hidden]) .node .d{animation:power .5s var(--ease) 1 both;animation-delay:calc(.2s + var(--k,0) * 110ms)}
+.mdetail.show .wire,.missions.in .mdetail:not([hidden]) .wire{transform-origin:50% 0;animation:wirein .45s var(--ease) 1 both;animation-delay:calc(.2s + var(--k,0) * 110ms)}
+.circuit > :nth-child(3){--k:1}.circuit > :nth-child(4){--k:2}.circuit > :nth-child(5){--k:3}.circuit > :nth-child(6){--k:4}.circuit > :nth-child(7){--k:5}.circuit > :nth-child(8){--k:6}
+@keyframes power{0%{opacity:.2;transform:rotate(45deg) scale(.4)}60%{opacity:1;transform:rotate(225deg) scale(1.3);background:#fff}100%{transform:rotate(45deg)}}
+@keyframes wirein{from{transform:scaleY(0)}to{transform:none}}
+/* stronger project switch */
+.mdetail.show{animation:mswap .55s var(--ease)}
+@keyframes mswap{0%{opacity:0;transform:translateX(14px) scale(.985);filter:blur(5px) brightness(1.7)}55%{opacity:1;transform:translateX(-3px);filter:none}100%{transform:none}}
+/* directory rows cascade in */
+.js .dir.in .dlist li{animation:rowin .5s var(--ease) 1 both}
+.dlist li:nth-child(1){--r:0}.dlist li:nth-child(2){--r:1}.dlist li:nth-child(3){--r:2}.dlist li:nth-child(4){--r:3}.dlist li:nth-child(5){--r:4}.dlist li:nth-child(6){--r:5}
+.js .dir.in .dlist li{animation-delay:calc(.15s + var(--r,0) * 70ms)}
+@keyframes rowin{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.drow b{display:inline-block;transition:transform .3s var(--ease),text-shadow .3s}
+.drow:hover b{transform:translateX(8px);text-shadow:0 0 10px rgba(0,240,255,.7)}
+/* about log lines + tags cascade */
+.js .log.in li,.js .skill.in .tag{animation:rowin .45s var(--ease) 1 both}
+.log li:nth-child(1),.tags .tag:nth-child(1){--r:0}.log li:nth-child(2),.tags .tag:nth-child(2){--r:1}.log li:nth-child(3),.tags .tag:nth-child(3){--r:2}.log li:nth-child(4),.tags .tag:nth-child(4){--r:3}.tags .tag:nth-child(5){--r:4}
+.js .log.in li,.js .skill.in .tag{animation-delay:calc(.3s + var(--r,0) * 80ms)}
+.skill:hover .glyph{transform:rotate(60deg) scale(1.12)}
+.skill:hover .glyph svg{transform:rotate(-60deg)}
+.cert:hover .badge img{transform:scale(1.08) rotate(-4deg)}
+/* telemetry bars fill as the strip appears */
+.t{position:relative}
+.t:after{content:"";position:absolute;left:26px;right:26px;bottom:12px;height:2px;background:linear-gradient(90deg,var(--cyan),transparent);transform:scaleX(0);transform-origin:0 50%;opacity:.7}
+.t:nth-child(2):after{background:linear-gradient(90deg,var(--mag),transparent)}
+.tele-wrap.in .t:after{transition:transform 1.2s var(--ease) .3s;transform:none}
+/* mobile menu links drop in one by one */
+.mnav:not([hidden]) a{animation:mlink .34s var(--ease) 1 both;animation-delay:calc(var(--n,0) * 30ms)}
+.mnav a:nth-child(2){--n:1}.mnav a:nth-child(3){--n:2}.mnav a:nth-child(4){--n:3}.mnav a:nth-child(5){--n:4}.mnav a:nth-child(6){--n:5}.mnav a:nth-child(7){--n:6}
+@keyframes mlink{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:none}}
+/* palette rows stagger in on open */
+.pal-list.stagger .pal-opt{animation:palrow .3s var(--ease) 1 both;animation-delay:calc(var(--pi,0) * 22ms)}
+@keyframes palrow{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
 
 /* ---------- mid widths ---------- */
 @media (max-width:1300px){
@@ -474,8 +615,13 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
  .ed{font-size:11.5px}
  .ed-tab{padding:6px 10px}
  .ed-path{padding:0 10px}
- .cl{padding-left:2.9em}
+ .cl{--gut:2.9em}
  .cl:before{width:2em}
+ button.ed-tab{padding:6px 9px;font-size:11px;min-height:40px}
+ .ed-x .ed-tab .x{display:none}
+ .ed-copy{padding:0 10px;min-height:40px;font-size:11px}
+ .ed-toast{top:48px}
+ .ed-foot{font-size:10px;padding:3px 10px}
 
  .sec{margin-top:52px}
  .sec-head{margin-bottom:18px;flex-wrap:wrap}
@@ -532,11 +678,21 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
  html{scroll-behavior:auto}
  *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}
  .blink{animation:none!important}
- .js [data-reveal]{opacity:1!important;transform:none!important}
- a.panel:hover,.btn:hover{translate:none!important;transform:none!important}
- .portrait:hover .frame img,.cert:hover .badge img{transform:none!important}
+ .js [data-reveal]{opacity:1!important;transform:none!important;translate:none!important;scale:none!important;filter:none!important}
+ a.panel:hover,.btn:hover,.js a.panel[data-reveal].in:hover{translate:none!important;transform:none!important}
+ .portrait:hover .frame img,.cert:hover .badge img,.skill:hover .glyph,.skill:hover .glyph svg,.drow:hover b,.drow:hover .go{transform:none!important}
  .pal-frame{animation:none!important}
  .treplay{display:none!important}
+ /* v3: no tilt, parallax, glitch, sweeps, cascades or stagger */
+ .tilt,.frame{transform:none!important;translate:none!important}
+ .hudtag.a,.hudtag.b{translate:none!important}
+ .fx,.frame .inner:before,.btn:after{display:none!important}
+ .js h1.boot .l1,.js h1.boot .l2,.sec-head.in h2,.sec-head.in .rule,.sec-head.lock .num,.hud:after,
+ .nav a:hover,.mnav a:hover,.chip:hover,.mdetail.show,.mdetail .node .d,.mdetail .wire,
+ .js .dir.in .dlist li,.js .log.in li,.js .skill.in .tag,.mnav:not([hidden]) a,.pal-list.stagger .pal-opt,
+ .ed-code.swap .cl,button.ed-tab[aria-selected="true"]:after,.mnav{animation:none!important}
+ .t:after{transform:none!important}
+ .ed-toast{transform:none!important}
 }
 </style></head>
 <body>
@@ -548,6 +704,8 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
  <symbol id="gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.4 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
  <symbol id="phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
  <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="3"/><path d="M5 5.5v13c0 1.7 3.1 3 7 3s7-1.3 7-3v-13M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
  <symbol id="bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12v2M15 12v2M2 12v3M22 12v3"/></symbol>
 </svg>
 
@@ -564,6 +722,7 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
  </nav>
  <button class="cmd" id="cmd-btn" type="button" aria-label="Open command palette" aria-haspopup="dialog" aria-controls="palette" aria-keyshortcuts="Control+K Meta+K"><span aria-hidden="true">&gt;_</span><span class="cmd-lbl" aria-hidden="true">command</span><kbd aria-hidden="true">Ctrl K</kbd><span class="cur blink" aria-hidden="true"></span></button>
  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">MENU</span></button>
+ <span class="prog" id="prog" aria-hidden="true"></span>
  <nav class="mnav" id="mnav" aria-label="Sections (mobile)" hidden>
   <a class="on" aria-current="location" href="#home" data-spy><i>00</i>HOME</a>
   <a href="#about" data-spy><i>01</i>ABOUT</a>
@@ -590,7 +749,7 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
 <main id="main" tabindex="-1">
  <section id="home" aria-labelledby="hero-title">
   <div class="hero">
-   <div class="portrait" data-reveal>
+   <div class="portrait" data-reveal="left">
     <div class="brk tl" aria-hidden="true"></div><div class="brk br" aria-hidden="true"></div>
     <div class="frame"><div class="inner"><img src="assets/prikshit-headshot.jpg" alt="Portrait of Prikshit Chaudhary" width="640" height="640" fetchpriority="high"></div></div>
     <div class="hudtag a" aria-hidden="true">ID // PRIKSHIT CHAUDHARY</div>
@@ -622,21 +781,47 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
    </div>
   </div>
 
-  <div class="tele-wrap" data-reveal>
+  <div class="tele-wrap" data-reveal="zoom">
    <div class="hd" aria-hidden="true">SYS.TELEMETRY</div>
    <div class="tele">
-    <div class="t"><span class="lbl">EXP</span><b>11+</b><span>Years across Android, iOS and cross-platform apps</span></div>
-    <div class="t"><span class="lbl">CERT</span><b>2</b><span>Claude certifications from Anthropic</span></div>
+    <div class="t"><span class="lbl">EXP</span><b><span class="sr">11+</span><span aria-hidden="true" data-count="11" data-suffix="+">11+</span></b><span>Years across Android, iOS and cross-platform apps</span></div>
+    <div class="t"><span class="lbl">CERT</span><b><span class="sr">2</span><span aria-hidden="true" data-count="2">2</span></b><span>Claude certifications from Anthropic</span></div>
     <div class="tcode">
-     <div class="ed" role="group" aria-label="Code sample: profile.ts">
-      <div class="ed-tabs"><span class="ed-tab"><i class="x ts" aria-hidden="true">TS</i>profile.ts</span><span class="ed-path"><a href="https://synchz.github.io/leetcode/" target="_blank" rel="noopener">LeetCode DSA site ↗</a></span></div>
-      <div class="ed-code">
-       <div class="cl"><span class="kw">export const</span> <span class="vr">profile</span> = {</div>
-       <div class="cl">  <span class="vr">role</span>: <span class="str">"Senior Software Engineer"</span>,</div>
-       <div class="cl">  <span class="vr">focus</span>: [<span class="str">"AI architecture"</span>, <span class="str">"RAG"</span>, <span class="str">"Agentic AI"</span>],</div>
-       <div class="cl">  <span class="vr">dsa</span>: <a class="str" href="https://synchz.github.io/leetcode/" target="_blank" rel="noopener">"synchz.github.io/leetcode"</a>,</div>
-       <div class="cl">};</div>
-      </div>
+     <div class="ed ed-x" role="group" aria-label="Code samples: profile" data-codetabs>
+<div class="ed-tabs"><div class="ed-tl" role="tablist" aria-label="Profile code samples">
+<button class="ed-tab" type="button" role="tab" id="pf-t1" aria-controls="pf-p1" aria-selected="true" tabindex="0" data-lang="TypeScript"><i class="x ts" aria-hidden="true">TS</i>profile.ts</button>
+<button class="ed-tab" type="button" role="tab" id="pf-t2" aria-controls="pf-p2" aria-selected="false" tabindex="-1" data-lang="JSON"><i class="x json" aria-hidden="true">{}</i>certs.json</button>
+<button class="ed-tab" type="button" role="tab" id="pf-t3" aria-controls="pf-p3" aria-selected="false" tabindex="-1" data-lang="YAML"><i class="x yml" aria-hidden="true">YML</i>skills.yml</button>
+</div><button class="ed-copy" type="button" aria-label="Copy profile.ts code"><svg class="ic cp" aria-hidden="true"><use href="#copy"/></svg><svg class="ic ok" aria-hidden="true"><use href="#check"/></svg><span>COPY</span></button></div>
+<noscript><div class="ed-fname"><i class="x ts" aria-hidden="true">TS</i>profile.ts</div></noscript>
+<div class="ed-code" role="tabpanel" id="pf-p1" aria-labelledby="pf-t1" tabindex="0">
+<div class="cl"><span class="kw">export const</span> <span class="vr">profile</span> = {</div>
+<div class="cl">  <span class="vr">role</span>: <span class="str">"Senior Software Engineer"</span>,</div>
+<div class="cl">  <span class="vr">focus</span>: [<span class="str">"AI architecture"</span>, <span class="str">"RAG"</span>, <span class="str">"Agentic AI"</span>],</div>
+<div class="cl">  <span class="vr">dsa</span>: <a class="str" href="https://synchz.github.io/leetcode/" target="_blank" rel="noopener">"synchz.github.io/leetcode"</a>,</div>
+<div class="cl">};</div>
+</div>
+<noscript><div class="ed-fname"><i class="x json" aria-hidden="true">{}</i>certs.json</div></noscript>
+<div class="ed-code" role="tabpanel" id="pf-p2" aria-labelledby="pf-t2" tabindex="0" hidden>
+<div class="cl">{</div>
+<div class="cl">  <span class="vr">"issuer"</span>: <span class="str">"Anthropic (via Credly)"</span>,</div>
+<div class="cl">  <span class="vr">"certifications"</span>: [</div>
+<div class="cl">    { <span class="vr">"name"</span>: <span class="str">"Claude Certified Developer – Foundations"</span>,</div>
+<div class="cl">      <span class="vr">"issued"</span>: <span class="str">"Dec 12, 2026"</span> },</div>
+<div class="cl">    { <span class="vr">"name"</span>: <span class="str">"Claude Certified Associate - Foundations"</span>,</div>
+<div class="cl">      <span class="vr">"issued"</span>: <span class="str">"Dec 6, 2026"</span> }</div>
+<div class="cl">  ]</div>
+<div class="cl">}</div>
+</div>
+<noscript><div class="ed-fname"><i class="x yml" aria-hidden="true">YML</i>skills.yml</div></noscript>
+<div class="ed-code" role="tabpanel" id="pf-p3" aria-labelledby="pf-t3" tabindex="0" hidden>
+<div class="cl"><span class="com"># focus areas and skills</span></div>
+<div class="cl"><span class="ty">mobile</span>: [<span class="str">Kotlin</span>, <span class="str">Java</span>, <span class="str">Swift</span>, <span class="str">Flutter</span>, <span class="str">React Native</span>]</div>
+<div class="cl"><span class="ty">ai_architecture</span>: [<span class="str">Python</span>, <span class="str">LangChain</span>, <span class="str">RAG</span>]</div>
+<div class="cl"><span class="ty">agentic_ai</span>: [<span class="str">LangGraph</span>, <span class="str">MCP</span>]</div>
+</div>
+<span class="ed-toast" aria-hidden="true"></span><span class="sr" role="status" aria-live="polite"></span>
+<div class="ed-foot"><span aria-hidden="true"><b>●</b> <span class="ed-lang">TypeScript</span></span><a href="https://synchz.github.io/leetcode/" target="_blank" rel="noopener">LeetCode DSA site ↗</a></div>
      </div>
     </div>
    </div>
@@ -646,12 +831,12 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
  <section class="sec" id="about" aria-labelledby="about-title">
   <div class="sec-head" data-reveal><div class="sh"><span class="num" aria-hidden="true">01</span><div><h2 id="about-title">About</h2><div class="sub">DOSSIER</div></div></div><div class="rule"></div></div>
   <div class="about">
-   <div class="panel dossier" data-reveal>
+   <div class="panel dossier" data-reveal="left">
     <div class="ptag">// PROFILE</div>
     <p>I am a Senior Software Engineer with <b>11+ years</b> across Android, iOS and cross-platform apps, now focused on AI architecture, RAG and agentic AI. I am Claude Certified.</p>
     <p>I am building agentic AI labs and exploring RAG, LangGraph, MCP and evaluation. I write about it in public as the <b>Learn Agentic AI</b> series.</p>
    </div>
-   <div class="panel log" data-reveal style="--d:80ms">
+   <div class="panel log" data-reveal="right" style="--d:80ms">
     <div class="pbar"><b>learn-agentic-ai.log</b><span>SERIES</span></div>
     <ol>
      <li><i aria-hidden="true">01</i><span><b>RAG</b> · retrieval-augmented generation</span></li>
@@ -671,8 +856,8 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
  <section class="sec" id="certifications" aria-labelledby="cert-title">
   <div class="sec-head" data-reveal><div class="sh"><span class="num" aria-hidden="true">02</span><div><h2 id="cert-title">Certifications</h2><div class="sub">ANTHROPIC · CREDENTIALS ON CREDLY</div></div></div><div class="rule"></div></div>
   <div class="certs">
-   <article class="panel cert" data-reveal><div class="badge"><img src="assets/claude-certified-developer.png" alt="Claude Certified Developer – Foundations badge" width="672" height="352" decoding="async"></div><div><div class="id">CREDENTIAL // 01</div><h3>Claude Certified Developer – Foundations</h3><div class="meta">Anthropic (via Credly) · Issued Dec 12, 2026</div><a class="vbtn" href="https://www.credly.com/badges/8d18f2f1-db90-4950-9749-d983d54966eb" target="_blank" rel="noopener" aria-label="Verify credential: Claude Certified Developer – Foundations (opens in a new tab)">Verify credential <svg class="ic s15" aria-hidden="true"><use href="#ext"/></svg></a></div></article>
-   <article class="panel cert" data-reveal style="--d:80ms"><div class="badge"><img src="assets/claude-certified-associate.png" alt="Claude Certified Associate - Foundations badge" width="672" height="352" decoding="async"></div><div><div class="id">CREDENTIAL // 02</div><h3>Claude Certified Associate - Foundations</h3><div class="meta">Anthropic (via Credly) · Issued Dec 6, 2026</div><a class="vbtn" href="https://www.credly.com/badges/bfec40f7-fce8-42e6-a945-4ac1f7cb1f0b" target="_blank" rel="noopener" aria-label="Verify credential: Claude Certified Associate - Foundations (opens in a new tab)">Verify credential <svg class="ic s15" aria-hidden="true"><use href="#ext"/></svg></a></div></article>
+   <article class="panel cert" data-reveal="left"><div class="badge"><img src="assets/claude-certified-developer.png" alt="Claude Certified Developer – Foundations badge" width="672" height="352" decoding="async"></div><div><div class="id">CREDENTIAL // 01</div><h3>Claude Certified Developer – Foundations</h3><div class="meta">Anthropic (via Credly) · Issued Dec 12, 2026</div><a class="vbtn" href="https://www.credly.com/badges/8d18f2f1-db90-4950-9749-d983d54966eb" target="_blank" rel="noopener" aria-label="Verify credential: Claude Certified Developer – Foundations (opens in a new tab)">Verify credential <svg class="ic s15" aria-hidden="true"><use href="#ext"/></svg></a></div></article>
+   <article class="panel cert" data-reveal="right" style="--d:80ms"><div class="badge"><img src="assets/claude-certified-associate.png" alt="Claude Certified Associate - Foundations badge" width="672" height="352" decoding="async"></div><div><div class="id">CREDENTIAL // 02</div><h3>Claude Certified Associate - Foundations</h3><div class="meta">Anthropic (via Credly) · Issued Dec 6, 2026</div><a class="vbtn" href="https://www.credly.com/badges/bfec40f7-fce8-42e6-a945-4ac1f7cb1f0b" target="_blank" rel="noopener" aria-label="Verify credential: Claude Certified Associate - Foundations (opens in a new tab)">Verify credential <svg class="ic s15" aria-hidden="true"><use href="#ext"/></svg></a></div></article>
   </div>
  </section>
 
@@ -704,12 +889,28 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
        <h3>Agent Toolkit for Android <span class="beta">Early beta</span></h3>
        <p>Reusable skills and agents for Android development. It starts by choosing the right architecture, and keeps honest records of what was actually verified.</p>
        <ul class="tags" aria-label="Topics"><li class="tag">Android</li><li class="tag">Skills</li><li class="tag">Agents</li></ul>
-       <div class="ed" role="group" aria-label="Code sample: clone the repository">
-        <div class="ed-tabs"><span class="ed-tab"><i class="x sh" aria-hidden="true">$_</i>terminal</span><span class="ed-path">bash</span></div>
-        <div class="ed-code">
-         <div class="cl"><span class="com"># clone the repository</span></div>
-         <div class="cl"><span class="fn">git</span> clone <span class="str">https://github.com/synchz/agent-toolkit-for-android</span></div>
-        </div>
+       <div class="ed ed-x" role="group" aria-label="Clone commands: Agent Toolkit for Android" data-codetabs data-noun="command">
+<div class="ed-tabs"><div class="ed-tl" role="tablist" aria-label="Clone commands for Agent Toolkit for Android">
+<button class="ed-tab" type="button" role="tab" id="a1-t1" aria-controls="a1-p1" aria-selected="true" tabindex="0" data-lang="bash"><i class="x sh" aria-hidden="true">$_</i>HTTPS</button>
+<button class="ed-tab" type="button" role="tab" id="a1-t2" aria-controls="a1-p2" aria-selected="false" tabindex="-1" data-lang="bash"><i class="x sh" aria-hidden="true">$_</i>SSH</button>
+<button class="ed-tab" type="button" role="tab" id="a1-t3" aria-controls="a1-p3" aria-selected="false" tabindex="-1" data-lang="bash"><i class="x sh" aria-hidden="true">$_</i>GitHub CLI</button>
+</div><button class="ed-copy" type="button" aria-label="Copy HTTPS command"><svg class="ic cp" aria-hidden="true"><use href="#copy"/></svg><svg class="ic ok" aria-hidden="true"><use href="#check"/></svg><span>COPY</span></button></div>
+<noscript><div class="ed-fname"><i class="x sh" aria-hidden="true">$_</i>HTTPS</div></noscript>
+<div class="ed-code" role="tabpanel" id="a1-p1" aria-labelledby="a1-t1" tabindex="0">
+<div class="cl"><span class="com"># clone the repository</span></div>
+<div class="cl"><span class="fn">git</span> clone <span class="str">https://github.com/synchz/agent-toolkit-for-android</span></div>
+</div>
+<noscript><div class="ed-fname"><i class="x sh" aria-hidden="true">$_</i>SSH</div></noscript>
+<div class="ed-code" role="tabpanel" id="a1-p2" aria-labelledby="a1-t2" tabindex="0" hidden>
+<div class="cl"><span class="com"># clone over SSH</span></div>
+<div class="cl"><span class="fn">git</span> clone <span class="str">git@github.com:synchz/agent-toolkit-for-android.git</span></div>
+</div>
+<noscript><div class="ed-fname"><i class="x sh" aria-hidden="true">$_</i>GitHub CLI</div></noscript>
+<div class="ed-code" role="tabpanel" id="a1-p3" aria-labelledby="a1-t3" tabindex="0" hidden>
+<div class="cl"><span class="com"># clone with the GitHub CLI</span></div>
+<div class="cl"><span class="fn">gh</span> repo clone <span class="str">synchz/agent-toolkit-for-android</span></div>
+</div>
+<span class="ed-toast" aria-hidden="true"></span><span class="sr" role="status" aria-live="polite"></span>
        </div>
        <div class="foot"><a class="btn primary sm" href="https://github.com/synchz/agent-toolkit-for-android" target="_blank" rel="noopener">View on GitHub <svg class="ic s16" aria-hidden="true"><use href="#ext"/></svg></a></div>
       </div>
@@ -729,12 +930,28 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
        <h3>agentic-ai-engineering-lab</h3>
        <p>A hands-on engineering lab for building production-oriented LLM applications, RAG systems, AI agents, MCP integrations, evaluation frameworks and reliable AI infrastructure.</p>
        <ul class="tags" aria-label="Topics"><li class="tag">LLM apps</li><li class="tag">RAG</li><li class="tag">MCP</li><li class="tag">Evaluation</li></ul>
-       <div class="ed" role="group" aria-label="Code sample: clone the repository">
-        <div class="ed-tabs"><span class="ed-tab"><i class="x sh" aria-hidden="true">$_</i>terminal</span><span class="ed-path">bash</span></div>
-        <div class="ed-code">
-         <div class="cl"><span class="com"># clone the repository</span></div>
-         <div class="cl"><span class="fn">git</span> clone <span class="str">https://github.com/synchz/agentic-ai-engineering-lab</span></div>
-        </div>
+       <div class="ed ed-x" role="group" aria-label="Clone commands: agentic-ai-engineering-lab" data-codetabs data-noun="command">
+<div class="ed-tabs"><div class="ed-tl" role="tablist" aria-label="Clone commands for agentic-ai-engineering-lab">
+<button class="ed-tab" type="button" role="tab" id="a2-t1" aria-controls="a2-p1" aria-selected="true" tabindex="0" data-lang="bash"><i class="x sh" aria-hidden="true">$_</i>HTTPS</button>
+<button class="ed-tab" type="button" role="tab" id="a2-t2" aria-controls="a2-p2" aria-selected="false" tabindex="-1" data-lang="bash"><i class="x sh" aria-hidden="true">$_</i>SSH</button>
+<button class="ed-tab" type="button" role="tab" id="a2-t3" aria-controls="a2-p3" aria-selected="false" tabindex="-1" data-lang="bash"><i class="x sh" aria-hidden="true">$_</i>GitHub CLI</button>
+</div><button class="ed-copy" type="button" aria-label="Copy HTTPS command"><svg class="ic cp" aria-hidden="true"><use href="#copy"/></svg><svg class="ic ok" aria-hidden="true"><use href="#check"/></svg><span>COPY</span></button></div>
+<noscript><div class="ed-fname"><i class="x sh" aria-hidden="true">$_</i>HTTPS</div></noscript>
+<div class="ed-code" role="tabpanel" id="a2-p1" aria-labelledby="a2-t1" tabindex="0">
+<div class="cl"><span class="com"># clone the repository</span></div>
+<div class="cl"><span class="fn">git</span> clone <span class="str">https://github.com/synchz/agentic-ai-engineering-lab</span></div>
+</div>
+<noscript><div class="ed-fname"><i class="x sh" aria-hidden="true">$_</i>SSH</div></noscript>
+<div class="ed-code" role="tabpanel" id="a2-p2" aria-labelledby="a2-t2" tabindex="0" hidden>
+<div class="cl"><span class="com"># clone over SSH</span></div>
+<div class="cl"><span class="fn">git</span> clone <span class="str">git@github.com:synchz/agentic-ai-engineering-lab.git</span></div>
+</div>
+<noscript><div class="ed-fname"><i class="x sh" aria-hidden="true">$_</i>GitHub CLI</div></noscript>
+<div class="ed-code" role="tabpanel" id="a2-p3" aria-labelledby="a2-t3" tabindex="0" hidden>
+<div class="cl"><span class="com"># clone with the GitHub CLI</span></div>
+<div class="cl"><span class="fn">gh</span> repo clone <span class="str">synchz/agentic-ai-engineering-lab</span></div>
+</div>
+<span class="ed-toast" aria-hidden="true"></span><span class="sr" role="status" aria-live="polite"></span>
        </div>
        <div class="foot"><a class="btn ghost sm" href="https://github.com/synchz/agentic-ai-engineering-lab" target="_blank" rel="noopener">View on GitHub <svg class="ic s16" aria-hidden="true"><use href="#ext"/></svg></a></div>
       </div>
@@ -754,9 +971,9 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
  <section class="sec" id="writing" aria-labelledby="writing-title">
   <div class="sec-head" data-reveal><div class="sh"><span class="num" aria-hidden="true">05</span><div><h2 id="writing-title">Writing</h2><div class="sub">WHERE I WRITE THE LEARN AGENTIC AI SERIES</div></div></div><div class="rule"></div></div>
   <div class="streams">
-   <a class="panel stream" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener" data-reveal><span class="top"><span>BLOG</span><b>STREAM_01</b></span><h3>Medium</h3><p>Articles on agentic AI, RAG and AI architecture.</p><span class="url">medium.com/@ai.prikshit <span class="ar" aria-hidden="true">↗</span></span></a>
-   <a class="panel stream w2" href="https://dev.to/prikshit" target="_blank" rel="noopener" data-reveal style="--d:80ms"><span class="top"><span>COMMUNITY</span><b>STREAM_02</b></span><h3>DEV.to</h3><p>Posts on agentic AI and engineering for the developer community.</p><span class="url">dev.to/prikshit <span class="ar" aria-hidden="true">↗</span></span></a>
-   <a class="panel stream w3" href="https://prikshit.hashnode.dev" target="_blank" rel="noopener" data-reveal style="--d:160ms"><span class="top"><span>BLOG</span><b>STREAM_03</b></span><h3>Hashnode</h3><p>Notes from building in public with agentic AI.</p><span class="url">prikshit.hashnode.dev <span class="ar" aria-hidden="true">↗</span></span></a>
+   <a class="panel stream" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener" data-reveal="zoom"><span class="top"><span>BLOG</span><b>STREAM_01</b></span><h3>Medium</h3><p>Articles on agentic AI, RAG and AI architecture.</p><span class="url">medium.com/@ai.prikshit <span class="ar" aria-hidden="true">↗</span></span></a>
+   <a class="panel stream w2" href="https://dev.to/prikshit" target="_blank" rel="noopener" data-reveal="zoom" style="--d:80ms"><span class="top"><span>COMMUNITY</span><b>STREAM_02</b></span><h3>DEV.to</h3><p>Posts on agentic AI and engineering for the developer community.</p><span class="url">dev.to/prikshit <span class="ar" aria-hidden="true">↗</span></span></a>
+   <a class="panel stream w3" href="https://prikshit.hashnode.dev" target="_blank" rel="noopener" data-reveal="zoom" style="--d:160ms"><span class="top"><span>BLOG</span><b>STREAM_03</b></span><h3>Hashnode</h3><p>Notes from building in public with agentic AI.</p><span class="url">prikshit.hashnode.dev <span class="ar" aria-hidden="true">↗</span></span></a>
   </div>
  </section>
 
@@ -810,6 +1027,7 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
 
   function setActive(id) {
     if (id === current) return;
+    if (current !== null && typeof lockOn === 'function') lockOn(id);
     current = id;
     spyLinks.forEach(function (a) {
       var on = a.getAttribute('href') === '#' + id;
@@ -919,22 +1137,326 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
   var initial = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
   if (initial) selectTab(initial, false);
 
+  /* ---- motion helpers ---- */
+  function motionOK() { return !reduceMQ.matches; }
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  /* fx layer for every panel: pointer spotlight and a one-time scan sweep (decorative) */
+  Array.prototype.forEach.call(document.querySelectorAll('.panel'), function (p) {
+    var fx = document.createElement('span');
+    fx.className = 'fx';
+    fx.setAttribute('aria-hidden', 'true');
+    p.insertBefore(fx, p.firstChild);
+  });
+
   /* ---- scroll reveal ---- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
-  function showAll() { revealEls.forEach(function (el) { el.classList.add('in'); }); }
+  function markDone(el) {
+    var d = parseInt(el.style.getPropertyValue('--d'), 10) || 0;
+    setTimeout(function () { el.classList.add('done'); }, motionOK() ? 950 + d : 0);
+  }
+  function reveal(el) {
+    if (el.classList.contains('in')) return;
+    el.classList.add('in');
+    markDone(el);
+    var counts = el.querySelectorAll('[data-count]');
+    if (counts.length) countUp(counts);
+  }
+  /* Anything that receives focus (keyboard, palette, menu) is shown at once. Every reveal block around it that has not
+     finished appearing skips its transition and delay (.now), and the entrance animations that hide or move content
+     (heading glitch, row and line cascades, project switch, menu drop-in) are finished on the focused element, on its
+     ancestors and inside it. Everything else keeps its normal motion. */
+  var ENTRANCE = ['glitch', 'rowin', 'linein', 'mswap', 'mlink', 'drop'];
+  function finishEntrance(list) {
+    list.forEach(function (a) {
+      if (a.animationName && ENTRANCE.indexOf(a.animationName) !== -1 && a.playState !== 'finished') a.finish();
+    });
+  }
+  function revealNow(node) {
+    if (!node || !node.closest) return;
+    var shown = [];
+    var el = node.closest('[data-reveal]');
+    while (el) {
+      if (!el.classList.contains('done')) {
+        el.classList.add('now');
+        reveal(el);
+        el.classList.add('done');
+        shown.push(el);
+      }
+      el = el.parentElement ? el.parentElement.closest('[data-reveal]') : null;
+    }
+    if (shown.length) {
+      void shown[0].offsetWidth; /* apply the final state while transitions are off */
+      shown.forEach(function (s) { s.classList.remove('now'); });
+    }
+    if (typeof node.getAnimations === 'function') {
+      finishEntrance(node.getAnimations({ subtree: true }));
+      for (var a = node.parentElement; a; a = a.parentElement) finishEntrance(a.getAnimations());
+    }
+  }
+  function showAll() { revealEls.forEach(reveal); }
   if (reduceMQ.matches || !('IntersectionObserver' in window)) {
     showAll();
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        if (en.isIntersecting) { reveal(en.target); io.unobserve(en.target); }
       });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
     revealEls.forEach(function (el) { io.observe(el); });
   }
-  var onReduce = function () { if (reduceMQ.matches) { showAll(); finishTyping(); } };
+  document.addEventListener('focusin', function (e) { revealNow(e.target); });
+
+  /* telemetry numbers count up once */
+  function countUp(list) {
+    Array.prototype.forEach.call(list, function (el) {
+      var end = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix') || '';
+      if (!motionOK() || !window.requestAnimationFrame) { el.textContent = end + suf; return; }
+      var t0 = null, dur = 1100;
+      el.textContent = '0' + suf;
+      function tick(t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / dur);
+        if (!motionOK()) k = 1;
+        el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suf;
+        if (k < 1) window.requestAnimationFrame(tick);
+      }
+      window.requestAnimationFrame(tick);
+    });
+  }
+
+  /* hero headline glitches in once on load */
+  var h1 = document.getElementById('hero-title');
+  if (motionOK() && h1) {
+    h1.classList.add('boot');
+    setTimeout(function () { h1.classList.remove('boot'); }, 2000);
+  }
+
+  /* scroll progress + portrait parallax (both follow the reader's own scrolling) */
+  var prog = document.getElementById('prog');
+  var portrait = document.querySelector('.portrait');
+  /* parallax only beside the text (two columns); stacked on small screens it could slide over the kicker */
+  var wideMQ = window.matchMedia('(min-width: 861px)');
+  var motionTick = false;
+  function onMotionScroll() {
+    if (motionTick) return;
+    motionTick = true;
+    window.requestAnimationFrame(function () {
+      motionTick = false;
+      var max = root.scrollHeight - window.innerHeight;
+      if (prog) prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0).toFixed(4) + ')';
+      if (portrait) {
+        var par = motionOK() && wideMQ.matches ? Math.min(28, Math.max(0, window.scrollY * 0.07)) : 0;
+        portrait.style.setProperty('--par', par.toFixed(1));
+      }
+    });
+  }
+  window.addEventListener('scroll', onMotionScroll, { passive: true });
+  window.addEventListener('resize', onMotionScroll);
+  onMotionScroll();
+
+  /* active section "lock-on" when the scroll spy changes section */
+  var lastLock = null;
+  function lockOn(id) {
+    if (!motionOK() || id === lastLock) { lastLock = id; return; }
+    lastLock = id;
+    var sec = document.getElementById(id);
+    var head = sec && sec.querySelector('.sec-head');
+    if (!head) return;
+    head.classList.remove('lock');
+    void head.offsetWidth;
+    head.classList.add('lock');
+  }
+
+  /* 3D tilt + spotlight that follows the pointer (fine pointers, motion allowed) */
+  var tiltEls = Array.prototype.slice.call(document.querySelectorAll('.cert, .skill, .stream'));
+  var tiltOn = false;
+  function setTilt(on) {
+    tiltOn = on;
+    tiltEls.forEach(function (el) {
+      el.classList.toggle('tilt', on);
+      if (!on) { el.classList.remove('tilting'); el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); }
+    });
+    if (!on && portrait) { portrait.classList.remove('tilting'); portrait.style.removeProperty('--rx'); portrait.style.removeProperty('--ry'); }
+  }
+  setTilt(motionOK() && finePointer.matches);
+  var tiltCur = null, ptrEv = null, ptrTick = false;
+  function resetTilt(el) {
+    if (!el) return;
+    el.classList.remove('tilting');
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+  }
+  document.addEventListener('pointermove', function (e) {
+    if (!tiltOn || e.pointerType === 'touch') return;
+    ptrEv = e;
+    if (ptrTick) return;
+    ptrTick = true;
+    window.requestAnimationFrame(function () {
+      ptrTick = false;
+      var ev = ptrEv, t = ev.target;
+      if (!t || !t.closest) return;
+      var panel = t.closest('.panel');
+      if (panel) {
+        var pr = panel.getBoundingClientRect();
+        panel.style.setProperty('--mx', (ev.clientX - pr.left) + 'px');
+        panel.style.setProperty('--my', (ev.clientY - pr.top) + 'px');
+      }
+      var el = t.closest('.tilt') || (portrait && portrait.contains(t) ? portrait : null);
+      if (el !== tiltCur) { resetTilt(tiltCur); tiltCur = el; }
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      var px = (ev.clientX - r.left) / r.width - 0.5, py = (ev.clientY - r.top) / r.height - 0.5;
+      var amp = el === portrait ? 10 : 7;
+      el.classList.add('tilting');
+      el.style.setProperty('--ry', (px * amp).toFixed(2) + 'deg');
+      el.style.setProperty('--rx', (-py * amp).toFixed(2) + 'deg');
+    });
+  }, { passive: true });
+  root.addEventListener('pointerleave', function () { resetTilt(tiltCur); tiltCur = null; });
+  window.addEventListener('blur', function () { resetTilt(tiltCur); tiltCur = null; });
+  if (finePointer.addEventListener) finePointer.addEventListener('change', function () { setTilt(motionOK() && finePointer.matches); });
+
+  var onReduce = function () {
+    if (reduceMQ.matches) {
+      showAll(); finishTyping();
+      setTilt(false);
+      if (portrait) portrait.style.setProperty('--par', '0');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (el) { el.textContent = el.getAttribute('data-count') + (el.getAttribute('data-suffix') || ''); });
+      if (h1) h1.classList.remove('boot');
+    } else {
+      setTilt(finePointer.matches);
+    }
+  };
   if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', onReduce);
   else if (reduceMQ.addListener) reduceMQ.addListener(onReduce);
+
+  /* ---- interactive code blocks: tabs (roving tabindex, automatic activation) + copy ---- */
+  function ownText(el) {
+    var out = '';
+    Array.prototype.forEach.call(el.childNodes, function (n) { if (n.nodeType === 3) out += n.data; });
+    return out.trim();
+  }
+  function legacyCopy(text) {
+    var pre = document.createElement('pre');
+    pre.textContent = text;
+    pre.setAttribute('aria-hidden', 'true');
+    pre.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;white-space:pre;pointer-events:none';
+    document.body.appendChild(pre);
+    var sel = window.getSelection(), ok = false;
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      sel.removeAllRanges();
+      sel.addRange(range);
+      ok = document.execCommand('copy');
+    } catch (err) { ok = false; }
+    sel.removeAllRanges();
+    document.body.removeChild(pre);
+    return ok;
+  }
+  /* id of the latest copy request on the page, shared by all code blocks; only that request may write to the clipboard
+     through the fallback (a native write that has already started cannot be cancelled) */
+  var pageCopySeq = 0;
+  /* isCurrent() says whether this request is still the latest one, on the tab it started on */
+  function copyText(text, isCurrent) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        if (!isCurrent()) throw new Error('copy superseded');
+        if (!legacyCopy(text)) throw new Error('copy failed');
+      });
+    }
+    /* runs at once on click, so the request is still current here */
+    return legacyCopy(text) ? Promise.resolve() : Promise.reject(new Error('copy failed'));
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-codetabs]'), function (blk) {
+    var ctabs = Array.prototype.slice.call(blk.querySelectorAll('[role="tab"]'));
+    var copyBtn = blk.querySelector('.ed-copy');
+    var status = blk.querySelector('[role="status"]');
+    var toast = blk.querySelector('.ed-toast');
+    var lang = blk.querySelector('.ed-lang');
+    var noun = blk.getAttribute('data-noun') || 'code';
+    var uiTimer = null, msgTimer = null;
+    /* id of the latest copy request; a tab change or a newer copy makes older results stale */
+    var copySeq = 0;
+    function current() { return ctabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || ctabs[0]; }
+    function clearUi() {
+      clearTimeout(uiTimer);
+      copyBtn.classList.remove('done', 'fail');
+      toast.classList.remove('on', 'fail');
+    }
+    /* drop the feedback of any earlier copy: pending results, the button state, the toast and the status message */
+    function invalidate() {
+      copySeq++;
+      clearTimeout(msgTimer);
+      status.textContent = '';
+      clearUi();
+    }
+    function select(tab, focus) {
+      var changed = tab !== current();
+      ctabs.forEach(function (t) {
+        var on = t === tab;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (!panel) return;
+        var wasHidden = panel.hidden;
+        panel.hidden = !on;
+        if (on && wasHidden && motionOK()) {
+          Array.prototype.forEach.call(panel.querySelectorAll('.cl'), function (l, i) { l.style.setProperty('--li', String(i)); });
+          panel.classList.remove('swap');
+          void panel.offsetWidth;
+          panel.classList.add('swap');
+        }
+      });
+      copyBtn.setAttribute('aria-label', 'Copy ' + ownText(tab) + ' ' + noun);
+      if (lang) lang.textContent = tab.getAttribute('data-lang') || '';
+      if (changed) invalidate(); else clearUi();
+      if (focus) tab.focus();
+    }
+    ctabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = ctabs[(i + 1) % ctabs.length];
+        else if (e.key === 'ArrowLeft') next = ctabs[(i - 1 + ctabs.length) % ctabs.length];
+        else if (e.key === 'Home') next = ctabs[0];
+        else if (e.key === 'End') next = ctabs[ctabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+    /* show the result of copy request `id` (started on `tab`), unless the tab changed or a newer copy started since */
+    function announce(id, tab, ok) {
+      if (id !== copySeq || current() !== tab) return;
+      var name = ownText(tab);
+      clearTimeout(msgTimer);
+      status.textContent = '';
+      /* a short gap so the same message is announced again on a repeat copy */
+      msgTimer = setTimeout(function () {
+        if (id !== copySeq) return;
+        status.textContent = ok ? 'Copied ' + name + ' ' + noun + ' to the clipboard' : 'Copy failed. Select the code and copy it manually.';
+      }, 60);
+      clearUi();
+      copyBtn.classList.add(ok ? 'done' : 'fail');
+      toast.textContent = ok ? 'COPIED ✓' : 'COPY FAILED';
+      toast.classList.toggle('fail', !ok);
+      toast.classList.add('on');
+      uiTimer = setTimeout(clearUi, 2200);
+    }
+    copyBtn.addEventListener('click', function () {
+      var tab = current();
+      var panel = document.getElementById(tab.getAttribute('aria-controls'));
+      var text = Array.prototype.map.call(panel.querySelectorAll('.cl'), function (l) { return l.textContent.replace(/\s+$/, ''); }).join('\n');
+      invalidate();
+      var id = copySeq, pageId = ++pageCopySeq;
+      var p;
+      try {
+        p = copyText(text, function () { return pageId === pageCopySeq && id === copySeq && current() === tab; });
+      } catch (err) { p = Promise.reject(err); }
+      p.then(function () { announce(id, tab, true); }, function () { announce(id, tab, false); });
+    });
+    select(current(), false);
+  });
 
   /* ---- section jump used by the palette ---- */
   function goTo(id) {
@@ -944,13 +1466,14 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
     el.scrollIntoView({ block: 'start' }); /* smooth only via the CSS scroll-behavior (no-preference) */
     setActive(id);
   }
-  /* after a palette jump, move keyboard focus to the section heading (focusable, but not in the Tab order) */
+  /* after a palette or mobile-menu jump, move keyboard focus to the section heading (focusable, but not in the Tab order) */
   function focusHeading(id) {
     var el = document.getElementById(id);
     var h = el && document.getElementById(el.getAttribute('aria-labelledby') || '');
     var target = h || el;
     if (!target) return;
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    revealNow(target);
     target.focus({ preventScroll: true });
   }
 
@@ -975,7 +1498,7 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
       var tab = document.getElementById('tab-m' + n);
       if (tab) selectTab(tab, false);
       goTo('projects');
-      if (tab) tab.focus({ preventScroll: true });
+      if (tab) { revealNow(tab); tab.focus({ preventScroll: true }); }
     } };
   }
   function ext(label, url, kw) {
@@ -1061,7 +1584,7 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
   function isPalOpen() { return pal.hasAttribute('open'); }
   /* true when el is in the document, not hidden and rendered (so focus can really land on it) */
   function canFocus(el) {
-    if (!el || !document.contains(el) || typeof el.focus !== 'function' || el.closest('[hidden]')) return false;
+    if (!el || el === document.body || !document.contains(el) || typeof el.focus !== 'function' || el.closest('[hidden]')) return false;
     if (typeof el.checkVisibility === 'function') return el.checkVisibility({ visibilityProperty: true });
     return el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
   }
@@ -1075,17 +1598,24 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
     if (typeof pal.showModal === 'function') pal.showModal(); else pal.setAttribute('open', '');
     cmdBtn.classList.add('is-open');
     palInput.focus();
+    if (motionOK()) {
+      visible.forEach(function (c, i) { c.el.style.setProperty('--pi', String(Math.min(i, 14))); });
+      palList.classList.add('stagger');
+      setTimeout(function () { palList.classList.remove('stagger'); }, 700);
+    }
   }
   /* keepFocus: the command that follows moves focus itself, so do not send it back to the opener */
   function closePalette(keepFocus) {
     if (!isPalOpen()) return;
+    palList.classList.remove('stagger');
     if (typeof pal.close === 'function') pal.close(); else pal.removeAttribute('open');
     root.classList.remove('pal-lock');
     cmdBtn.classList.remove('is-open');
     var back = opener;
     opener = null;
-    if (keepFocus === true || !back) return;
-    /* an opener inside the now closed mobile menu (or otherwise gone) falls back to a visible header button */
+    if (keepFocus === true) return;
+    /* an opener inside the now closed mobile menu (or gone, or none: opened with Ctrl/Cmd+K from the page body)
+       falls back to a visible header button, so focus never sits on a hidden element or on body */
     if (!canFocus(back)) back = canFocus(menuBtn) ? menuBtn : canFocus(cmdBtn) ? cmdBtn : null;
     if (back) back.focus({ preventScroll: true });
   }
@@ -1096,8 +1626,8 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
   }
 
   cmdBtn.addEventListener('click', function () { openPalette(cmdBtn); });
-  palClose.addEventListener('click', closePalette);
-  palInput.addEventListener('input', filter);
+  palClose.addEventListener('click', function () { closePalette(); });
+  palInput.addEventListener('input', function () { palList.classList.remove('stagger'); filter(); });
   palInput.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowDown') { e.preventDefault(); setActiveOpt(activeIdx + 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActiveOpt(activeIdx - 1); }
@@ -1138,6 +1668,7 @@ html.pal-lock{overflow:hidden;scrollbar-gutter:stable}
   document.addEventListener('keydown', function (e) {
     if (e.defaultPrevented) return;
     var k = e.key;
+    /* Ctrl+K / Cmd+K only: there is deliberately no bare "/" shortcut */
     if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (k === 'k' || k === 'K')) {
       e.preventDefault();
       openPalette(null);
